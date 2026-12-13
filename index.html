@@ -717,141 +717,559 @@ body[data-theme="scroll"] .sheet{
   .codex-epigraph-norse { font-size: 1.2em; }
   .codex-epigraph-zh    { font-size: 0.8em; }
 }
+
+/* ===== 封面优化：只作用于 #cx-cover，请放在样式表最末尾 ===== */
+#cx-cover {
+  --c-gold:  #d9b46a;
+  --c-frost: #a9d0ea;
+  --c-text:  #eef3f8;
+  --c-sub:   #c3d1de;
+  --c-dim:   #9fb1c3;
+  --c-line:  rgba(210, 228, 245, .18);
+
+  /* 单独一整屏 */
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;           /* 避开手机地址栏伸缩 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(40px, env(safe-area-inset-top)) 22px
+           calc(max(16px, env(safe-area-inset-bottom)) + 72px);
+  text-align: center;
+  color: var(--c-text);
+
+  /* 配色：霜夜蓝 + 顶部极光 + 底部暖金，替代纯黑 */
+  background:
+    radial-gradient(120% 50% at 50% -5%, rgba(169, 208, 234, .30), transparent 62%),
+    radial-gradient(80% 40% at 50% 105%, rgba(217, 180, 106, .16), transparent 70%),
+    linear-gradient(180deg, #213650 0%, #172a3f 50%, #12202f 100%);
+}
+
+#cx-cover > *:not(.cx-down) {
+  width: 100%;
+  max-width: 30em;
+}
+
+/* 符文、标题、副标题 */
+#cx-cover .cx-runes {
+  font-size: 14px;
+  letter-spacing: .5em;
+  color: var(--c-frost);
+  opacity: .8;
+}
+#cx-cover .cx-title {
+  margin: 14px 0 4px;
+  font-size: clamp(44px, 14vw, 64px);
+  letter-spacing: .2em;
+  color: var(--c-text);
+  text-shadow: 0 0 26px rgba(169, 208, 234, .4);
+}
+#cx-cover .cx-sub {
+  margin: 0 0 28px;
+  font-size: 12px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+/* ---- 引言：只改颜色和衬底，文字不动 ---- */
+#cx-cover .codex-epigraph {
+  box-sizing: border-box;
+  margin: 0 0 28px;
+  padding: 18px 18px 14px;
+  text-align: left;
+  background: rgba(238, 243, 248, .08);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+}
+#cx-cover .codex-epigraph-norse {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  white-space: pre-line;        /* 保留源码里原有的换行 */
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--c-sub);          /* 提亮 */
+}
+#cx-cover .codex-epigraph-zh {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: var(--c-text);         /* 接近白色，作为阅读主体 */
+}
+#cx-cover .codex-epigraph-src {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--c-gold);
+}
+
+/* ---- 三卷卡片 ---- */
+#cx-cover .cx-cards {
+  display: grid;
+  gap: 10px;
+}
+#cx-cover .cx-card {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  text-align: left;
+  text-decoration: none;
+  background: rgba(238, 243, 248, .05);
+  border: 1px solid var(--c-line);
+  border-left: 3px solid var(--c-gold);
+  border-radius: 12px;
+}
+#cx-cover .cx-card b    { color: var(--c-text); font-size: 16px; font-weight: 600; }
+#cx-cover .cx-card span { color: var(--c-dim);  font-size: 12.5px; }
+#cx-cover .cx-card:active { background: rgba(238, 243, 248, .12); }
+
+/* ---- 地图按钮 ---- */
+#cx-cover .cx-mapbtn {
+  box-sizing: border-box;
+  margin-top: 14px;
+  min-height: 46px;
+  background: transparent;
+  color: var(--c-gold);
+  border: 1px dashed var(--c-gold);
+  border-radius: 12px;
+  font-size: 14px;
+  letter-spacing: .15em;
+}
+
+/* ---- 底部 ↓ 按钮：固定在封面底部中间 ---- */
+#cx-cover .cx-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--c-gold);
+  border-radius: 50%;
+  color: var(--c-gold);
+  text-decoration: none;
+  font-size: 18px;
+  animation: cx-bob 2s ease-in-out infinite;
+}
+@keyframes cx-bob { 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  #cx-cover .cx-down { animation: none; }
+}
 </style>
 </head>
 <body data-theme="frost">
 
-<!-- ===== 诸境志 · 封面题记 + 手机增强（第一段）===== -->
+<!-- ===== 诸境志 · 封面（北境版）===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Noto+Sans+Runic&display=swap">
 <style>
-:root{
-  /* 配色：改这几个值，就能和原站的配色对上 */
-  --cx-bg:#0d1015; --cx-ink:#ebe5d6; --cx-dim:#968f80;
-  --cx-gold:#b9995a; --cx-line:rgba(185,153,90,.32); --cx-bar:rgba(13,16,21,.9);
+.topnav{position:sticky;top:0;z-index:50}
+header.cover#top{display:none}
+
+/* ---------- 封面：冬日天色 + 极光 + 落雪 ---------- */
+#cx-cover{
+  position:relative;z-index:1;isolation:isolate;box-sizing:border-box;
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 44px) 20px calc(env(safe-area-inset-bottom) + 84px);
+  text-align:center;color:#22303a;overflow:hidden;
+  background:linear-gradient(180deg,#9fb3c3 0%,#b8c7d3 38%,#cdd8e0 72%,#d9e1e7 100%);
+  border-bottom:1px solid #c3cfd8;
 }
-/* ---------- 封面 ---------- */
-.cx-cover{position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
-  padding:4.5rem 20px 5.5rem;text-align:center;color:var(--cx-ink);overflow:hidden;
-  /* 上冷下暖：冰原之下，火从未熄 */
+#cx-cover::after{content:none}
+#cx-cover::before{                         /* 极光：极慢地漂移，不闪 */
+  content:"";position:absolute;left:-20%;right:-20%;top:-12%;height:58%;z-index:0;pointer-events:none;
   background:
-    radial-gradient(120% 55% at 50% 118%,rgba(150,60,25,.4),transparent 62%),
-    linear-gradient(180deg,#151b24 0%,var(--cx-bg) 55%,#0a0b0e 100%);}
-.cx-runes{color:var(--cx-gold);opacity:.75;font-size:.95rem;letter-spacing:.5em;padding-left:.5em}
-.cx-title{margin:0;font-size:clamp(2.6rem,9vw,4.2rem);font-weight:600;line-height:1.2;
-  letter-spacing:.35em;padding-left:.35em}
-.cx-sub{margin:-.3rem 0 0;font-style:italic;color:var(--cx-dim);letter-spacing:.2em;font-size:.95rem}
-.cx-epi{margin:1.4rem auto .4rem;max-width:34rem}
-.cx-epi blockquote{margin:0;padding:0}
-.cx-epi p{margin:0 0 1rem}
-.cx-on{font-size:.8rem;line-height:1.75;letter-spacing:.06em;color:var(--cx-dim)}
-.cx-zh{font-size:clamp(1.15rem,4.6vw,1.45rem);line-height:1.95;letter-spacing:.08em}
-.cx-en{font-style:italic;font-size:.95rem;line-height:1.7;color:#cfc7b6}
-.cx-epi figcaption{font-size:.78rem;color:var(--cx-dim);letter-spacing:.15em}
-.cx-f{opacity:0;transform:translateY(6px);animation:cxIn .9s ease forwards;animation-delay:var(--d,0s)}
-@keyframes cxIn{to{opacity:1;transform:none}}
-.cx-cards{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:56rem;margin-top:.4rem}
-@media (min-width:769px){.cx-cards{grid-template-columns:repeat(3,1fr)}}
-.cx-card{display:block;min-height:44px;padding:14px 16px;text-align:left;text-decoration:none;
-  color:var(--cx-ink);border:1px solid var(--cx-line);border-radius:4px;background:rgba(255,255,255,.02);
-  transition:border-color .2s,background .2s}
-.cx-card:hover,.cx-card:focus-visible{border-color:var(--cx-gold);background:rgba(185,153,90,.06)}
-.cx-card b{display:block;font-weight:600;letter-spacing:.1em;margin-bottom:4px}
-.cx-card span{font-size:.85rem;line-height:1.6;color:var(--cx-dim)}
-.cx-mapbtn{min-height:44px;padding:0 22px;margin-top:.4rem;font:inherit;letter-spacing:.15em;cursor:pointer;
-  color:var(--cx-gold);background:transparent;border:1px solid var(--cx-gold);border-radius:2px}
-.cx-down{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));
+    radial-gradient(38% 55% at 28% 45%,rgba(64,160,138,.22),transparent 70%),
+    radial-gradient(34% 48% at 68% 32%,rgba(86,128,190,.20),transparent 70%),
+    radial-gradient(26% 40% at 50% 60%,rgba(120,180,170,.14),transparent 70%);
+  filter:blur(18px);
+  animation:cxAurora 26s ease-in-out infinite alternate;
+}
+#cx-cover>*{position:relative;z-index:1}
+#cx-cover>.cx-snow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---------- 标题区 ---------- */
+#cx-cover .cx-runes{
+  font-family:"Noto Sans Runic","Segoe UI Historic",sans-serif;
+  font-size:.9rem;letter-spacing:.6em;padding-left:.6em;color:#3e6c8c;opacity:.65;
+}
+#cx-cover .cx-title{
+  margin:.3em 0 .1em;font-family:var(--f-display);font-weight:900;
+  font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.2;
+  letter-spacing:.32em;padding-left:.32em;color:#22303a;text-shadow:0 1px 0 rgba(255,255,255,.6);
+  animation:cxRise 1.4s cubic-bezier(.2,.7,.2,1) .1s both;
+}
+#cx-cover .cx-sub{
+  margin:0 0 1.5rem;font-family:"Cinzel",Georgia,serif;font-style:normal;font-weight:500;
+  font-size:.78rem;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;color:#3e6c8c;
+  animation:cxRise 1.2s ease .4s both;
+}
+#cx-cover .cx-orn{
+  display:flex;align-items:center;gap:.8rem;width:12rem;margin:0 auto 1.1rem;
+  font-family:"Noto Sans Runic","Segoe UI Historic",sans-serif;font-size:.9rem;color:#3e6c8c;opacity:.6;
+}
+#cx-cover .cx-orn::before,#cx-cover .cx-orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+#cx-cover .cx-orn::after{transform:scaleX(-1)}
+
+/* ---------- 引言：古典衬线，古诺斯语最大 ---------- */
+#cx-cover .codex-epigraph{width:100%;max-width:34rem;margin:0 auto 1.8rem;padding:0;background:none;border:0}
+#cx-cover .codex-epigraph::before{content:none}
+#cx-cover .codex-epigraph-norse{
+  margin:0;padding:0;border:0;background:none;white-space:normal;text-wrap:balance;
+  font-family:"Cormorant Garamond","EB Garamond",Garamond,"Times New Roman",serif;
+  font-style:italic;font-weight:500;
+  font-size:clamp(1.35rem,5.8vw,2.15rem);line-height:1.42;letter-spacing:.01em;
+  color:#263744;-webkit-text-fill-color:currentColor;
+  animation:cxQuill 2.4s ease .5s both;
+}
+#cx-cover .codex-epigraph-norse::first-letter{          /* 手抄本式首字母 */
+  font-family:"Cinzel",Georgia,serif;font-style:normal;font-weight:600;
+  font-size:1.35em;color:#3e6c8c;padding-right:.04em;
+}
+#cx-cover .codex-epigraph-zh{
+  margin:1rem 0 0;font-family:var(--f-kai);font-size:.8rem;line-height:1.85;
+  letter-spacing:.06em;color:#5c6d79;opacity:1;
+  animation:cxRise 1.2s ease 1.6s both;
+}
+#cx-cover .codex-epigraph-src{
+  margin-top:.5rem;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-size:.92rem;letter-spacing:.08em;font-variant:normal;color:#3e6c8c;opacity:.85;
+  animation:cxRise 1.2s ease 2s both;
+}
+
+/* ---------- 三卷：书脊（无色带、无扫光） ---------- */
+#cx-cover .cx-cards{
+  --W:min(calc(100vw - 40px),40rem);
+  display:flex;gap:10px;width:var(--W);max-width:none;height:clamp(220px,58vw,248px);margin:0 auto;
+  animation:cxRise 1.2s ease .8s both;
+}
+#cx-cover .cx-card{
+  --c:#3e6c8c;
+  position:relative;flex:1 1 0;min-width:0;overflow:hidden;box-sizing:border-box;
+  display:block;padding:0;border-radius:3px;text-align:left;text-decoration:none;color:#22303a;
+  background:linear-gradient(180deg,#fffefb 0%,#f5f2ea 100%);
+  border:1px solid #c9d3da;
+  box-shadow:inset 0 0 0 5px #fffefb,inset 0 0 0 6px rgba(34,48,58,.12),0 12px 26px -20px rgba(34,48,58,.6);
+  transition:flex-grow .6s cubic-bezier(.22,.61,.36,1),box-shadow .4s;
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+#cx-cover .cx-card[data-v="2"]{--c:#8c4a1e}
+#cx-cover .cx-card[data-v="3"]{--c:#2e6e6a}
+#cx-cover .cx-card::before,#cx-cover .cx-card::after{content:none}
+#cx-cover .cx-card.is-active{
+  flex-grow:3.4;
+  box-shadow:inset 0 0 0 5px #fffefb,inset 0 0 0 6px rgba(34,48,58,.28),0 18px 34px -22px rgba(34,48,58,.7);
+}
+#cx-cover .cx-glyph{
+  position:absolute;right:12px;top:4px;font-style:normal;line-height:1;
+  font-family:"Noto Sans Runic","Segoe UI Historic",sans-serif;font-size:5rem;
+  color:var(--c);opacity:0;pointer-events:none;transition:opacity .5s;
+}
+#cx-cover .cx-card.is-active .cx-glyph{opacity:.13;transition-delay:.25s}
+
+/* 收起：竖排书脊 */
+#cx-cover .cx-spine{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
+  opacity:1;transition:opacity .35s .3s;
+}
+#cx-cover .cx-card.is-active .cx-spine{opacity:0;transition:opacity .18s 0s}
+#cx-cover .cx-spine i{font-style:normal;font-family:"Noto Sans Runic","Segoe UI Historic",sans-serif;font-size:1rem;color:var(--c);opacity:.75}
+#cx-cover .cx-spine b{writing-mode:vertical-rl;font-family:var(--f-display);font-weight:900;font-size:1.08rem;letter-spacing:.38em;color:#22303a}
+#cx-cover .cx-spine small{writing-mode:vertical-rl;font-family:var(--f-sans);font-size:.68rem;letter-spacing:.3em;color:#7a8893}
+
+/* 展开：横排内容（宽度固定，变宽时文字不重排） */
+#cx-cover .cx-body{
+  position:absolute;left:22px;bottom:20px;width:calc((var(--W) - 20px) * .63 - 44px);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .18s,transform .18s;
+}
+#cx-cover .cx-card.is-active .cx-body{opacity:1;transform:none;transition:opacity .45s .28s,transform .45s .28s}
+#cx-cover .cx-body .cx-no{
+  display:block;font-style:normal;font-family:var(--f-sans);font-size:.72rem;letter-spacing:.22em;color:#7a8893;
+}
+#cx-cover .cx-body .cx-no span{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.1em;letter-spacing:.06em;color:var(--c)}
+#cx-cover .cx-body b{
+  display:block;margin:.3rem 0 0;white-space:nowrap;color:#22303a;
+  font-family:var(--f-display);font-weight:900;font-size:1.32rem;letter-spacing:.16em;
+}
+#cx-cover .cx-body p{margin:.45rem 0 0;font-size:.82rem;line-height:1.6;color:#5c6d79}
+#cx-cover .cx-body .cx-open{
+  display:inline-block;margin-top:.8rem;padding-bottom:2px;
+  font-family:var(--f-sans);font-size:.78rem;letter-spacing:.2em;color:#22303a;
+  border-bottom:1px solid rgba(34,48,58,.35);
+}
+
+#cx-cover .cx-hint{margin:.75rem 0 0;font-family:var(--f-sans);font-size:.72rem;letter-spacing:.12em;color:#7f8e9a;animation:cxRise 1.2s ease 1.1s both}
+#cx-cover .cx-mapbtn{
+  width:auto;min-height:44px;margin-top:1rem;padding:0 24px;
+  font-family:var(--f-sans);font-size:.84rem;letter-spacing:.15em;cursor:pointer;
+  color:#3e6c8c;background:rgba(255,255,255,.85);border:1px solid rgba(62,108,140,.4);border-radius:999px;
+}
+#cx-cover>.cx-down{
+  position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;margin:0;
   width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-  color:var(--cx-dim);text-decoration:none;font-size:1.2rem;
-  transform:translateX(-50%);animation:cxBob 2.4s ease-in-out infinite}
-@keyframes cxBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+  background:rgba(255,255,255,.9);color:#3e6c8c;font-size:1.1rem;text-decoration:none;
+  border:1px solid #d3dde5;border-radius:50%;
+  transform:translateX(-50%);animation:cxBob 3s ease-in-out infinite;
+}
+@media (min-width:769px){
+  #cx-cover .cx-cards{--W:46rem;height:250px}
+}
 
-/* ---------- 顶部导航条 ---------- */
-.cx-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:44px;display:flex;
-  align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0 14px 0 16px;
-  box-sizing:border-box;font:inherit;font-size:.88rem;letter-spacing:.06em;color:var(--cx-ink);
-  background:var(--cx-bar);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  border:0;border-bottom:1px solid var(--cx-line);cursor:pointer;text-align:left;
-  transform:translateY(-100%);transition:transform .25s}
-.cx-bar.is-on{transform:none}
-.cx-bar-label{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cx-bar-toc{flex:none;color:var(--cx-gold)}
+@keyframes cxRise  {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cxQuill {from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes cxAurora{from{transform:translateX(-4%) scaleY(1)}to{transform:translateX(4%) scaleY(1.15)}}
+@keyframes cxBob   {0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(5px)}}
 
-/* ---------- 目录抽屉 ---------- */
-.cx-drawer{position:fixed;inset:0;z-index:70;display:none}
-.cx-drawer.is-open{display:block}
-.cx-mask{position:absolute;inset:0;background:rgba(0,0,0,.5)}
-.cx-panel{position:absolute;top:0;right:0;bottom:0;width:min(84vw,360px);overflow-y:auto;
-  -webkit-overflow-scrolling:touch;background:#111419;color:var(--cx-ink);
-  padding:8px 0 calc(24px + env(safe-area-inset-bottom));box-shadow:-8px 0 24px rgba(0,0,0,.4)}
-.cx-panel-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;
-  height:48px;border-bottom:1px solid var(--cx-line);color:var(--cx-gold);letter-spacing:.15em}
-.cx-x{width:44px;height:44px;font-size:1.1rem;color:var(--cx-dim);background:none;border:0;cursor:pointer}
-.cx-vol{padding:16px 20px 6px;font-size:.78rem;color:var(--cx-gold);letter-spacing:.2em}
-.cx-item{display:flex;align-items:center;min-height:44px;padding:0 20px;box-sizing:border-box;
-  color:var(--cx-ink);text-decoration:none;font-size:.95rem;line-height:1.4}
-.cx-item.lv3{padding-left:36px;font-size:.88rem;color:#cfc7b6}
-.cx-item.is-cur{color:var(--cx-gold)}
-
-/* ---------- 返回原处 ---------- */
-.cx-back{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:65;
-  min-height:44px;padding:0 20px;font:inherit;letter-spacing:.08em;cursor:pointer;
-  color:var(--cx-gold);background:var(--cx-bar);border:1px solid var(--cx-gold);border-radius:22px;
-  transform:translate(-50%,140px);transition:transform .25s}
+/* ---------- 目录 / 返回原处 / 手机表格（同上一版） ---------- */
+.cx-toc{position:fixed;left:1rem;bottom:calc(1.6rem + env(safe-area-inset-bottom));z-index:60;height:2.6rem;padding:0 1.05rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--accent);font-family:var(--f-sans);font-size:.85rem;letter-spacing:.12em;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .35s}
+.cx-toc.is-on{opacity:1;pointer-events:auto;transform:none}
+.cx-drawer{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .32s}
+.cx-drawer.is-open{visibility:visible;transition-delay:0s}
+.cx-mask{position:absolute;inset:0;background:rgba(34,48,58,.25);opacity:0;transition:opacity .3s}
+.cx-drawer.is-open .cx-mask{opacity:1}
+.cx-panel{position:absolute;top:0;bottom:0;left:0;width:min(84vw,340px);box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);color:var(--ink);border-right:1px solid var(--line);box-shadow:8px 0 30px -12px rgba(0,0,0,.3);padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom));transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);font-family:var(--f-sans)}
+.cx-drawer.is-open .cx-panel{transform:none}
+.cx-panel-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 6px 0 20px;background:var(--paper);border-bottom:1px solid var(--line);font-family:var(--f-display);font-weight:600;letter-spacing:.3em;color:var(--ink)}
+.cx-x{width:44px;height:44px;font-size:1rem;color:var(--muted);background:none;border:0;cursor:pointer}
+.cx-home{display:flex;align-items:center;min-height:44px;padding:0 20px;font-size:.85rem;color:var(--muted);border:0}
+.cx-vol{margin:14px 20px 4px;padding-bottom:4px;font-size:.74rem;letter-spacing:.25em;color:var(--accent);border-bottom:1px dashed var(--line)}
+.cx-item{display:flex;align-items:center;min-height:42px;padding:0 20px;box-sizing:border-box;color:var(--ink);font-size:.93rem;line-height:1.4;border:0;border-left:3px solid transparent}
+.cx-item.lv3{padding-left:34px;font-size:.85rem;color:var(--muted)}
+.cx-item:active{background:var(--tint)}
+.cx-item.is-cur{color:var(--accent);background:var(--tint);border-left-color:var(--accent)}
+.cx-back{position:fixed;left:50%;bottom:calc(1.6rem + env(safe-area-inset-bottom));z-index:65;height:2.6rem;padding:0 18px;font-family:var(--f-sans);font-size:.84rem;letter-spacing:.08em;cursor:pointer;color:var(--accent);background:var(--paper);border:1px solid var(--accent-soft);border-radius:999px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transform:translate(-50%,140px);transition:transform .25s}
 .cx-back.is-on{transform:translate(-50%,0)}
-
-.cx-anchor{scroll-margin-top:56px}
-
-/* ---------- 手机排版 ---------- */
 @media (max-width:768px){
   html,body{overflow-x:hidden}
   @supports (overflow:clip){html,body{overflow-x:clip}}
-  p{line-height:1.8}
   p.cx-long{margin-bottom:1.4em}
-  /* 表格 → 卡片 */
+  .table-wrap{border:0;overflow:visible}
+  table.cx-rtable{min-width:0!important}
   table.cx-rtable,.cx-rtable tbody,.cx-rtable tr,.cx-rtable td{display:block;width:auto}
-  .cx-rtable thead,.cx-rtable tr.cx-head{display:none}
-  .cx-rtable tr{margin:0 0 12px;padding:10px 14px;border:1px solid var(--cx-line);border-radius:4px}
-  .cx-rtable td{padding:4px 0;border:0;text-align:left}
-  .cx-rtable td::before{content:attr(data-label) "：";margin-right:.3em;font-size:.85em;color:var(--cx-dim)}
-  .cx-rtable td:first-child{margin-bottom:4px;padding-bottom:6px;font-weight:600;font-size:1.05em;
-    border-bottom:1px dashed var(--cx-line)}
+  .cx-rtable thead{display:none}
+  .cx-rtable tr{margin:0 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+  .cx-rtable td{padding:4px 0;border:0;white-space:normal!important}
+  .cx-rtable td::before{content:attr(data-label) "：";margin-right:.3em;font-family:var(--f-sans);font-size:.8em;color:var(--muted)}
+  .cx-rtable td:first-child{margin-bottom:4px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
   .cx-rtable td:first-child::before{content:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .cx-f{animation:none;opacity:1;transform:none}
-  .cx-down{animation:none}
-  .cx-bar,.cx-back{transition:none}
+  #cx-cover *,#cx-cover::before{animation:none!important;transition:none!important}
+  .cx-toc,.cx-back,.cx-panel,.cx-mask{transition:none}
 }
 </style>
 
 <header id="cx-cover" class="cx-cover">
+  <!-- 落雪 -->
+  <canvas class="cx-snow" aria-hidden="true"></canvas>
+
   <div class="cx-runes" aria-hidden="true">ᚾ ᛁ ᚠ ᛚ ᚹ ᛖ ᛚ ᛞ ᛁ</div>
   <h1 class="cx-title">诸境志</h1>
   <p class="cx-sub">Codex of the Realms</p>
+  <div class="cx-orn" aria-hidden="true">ᛟ</div>
 
- <figure class="codex-epigraph">
-  <blockquote class="codex-epigraph-norse" lang="non">
-    Ok nú er þat fram komit, er fyrir löngu var spát
-    ok vér höfum dulizt við, en engi má við sköpum vinna.
-  </blockquote>
-  <p class="codex-epigraph-zh" lang="zh">
-    很久以前预言过的事，如今终于应验了。我们一直不肯正视它，可是没有人能对抗命运。
-  </p>
-  <figcaption class="codex-epigraph-src">— Völsunga saga · 32</figcaption>
-</figure>
+  <figure class="codex-epigraph">
+    <blockquote class="codex-epigraph-norse" lang="non">Ok nú er þat fram komit, er fyrir löngu var spát<br>ok vér höfum dulizt við, en engi má við sköpum vinna.</blockquote>
+    <p class="codex-epigraph-zh" lang="zh">很久以前预言过的事，如今终于应验了。我们一直不肯正视它，可是没有人能对抗命运。</p>
+    <figcaption class="codex-epigraph-src">— Völsunga saga · 32</figcaption>
+  </figure>
 
   <nav class="cx-cards" aria-label="卷目">
-    <a class="cx-card" href="#" data-cx-key="卷一" data-cx-name="极渊帝国">
-      <b>卷一 · 极渊帝国</b><span>极渊大陆的帝国、律法与并入之地</span></a>
-    <a class="cx-card" href="#" data-cx-key="卷二" data-cx-name="恶魔诸邦">
-      <b>卷二 · 恶魔诸邦</b><span>七大家族与魔族主大陆</span></a>
-    <a class="cx-card" href="#" data-cx-key="附卷" data-cx-name="西南海域">
-      <b>附卷 · 西南海域</b><span>灰潮、群岛与外海的管辖分层</span></a>
+    <a class="cx-card is-active" data-v="1" href="#vol-1" data-cx-key="卷一" data-cx-name="极渊帝国" aria-expanded="true">
+      <i class="cx-glyph" aria-hidden="true">ᚾ</i>
+      <div class="cx-spine" aria-hidden="true"><i>ᚾ</i><b>极渊帝国</b><small>卷一</small></div>
+      <div class="cx-body">
+        <i class="cx-no">卷 一 · <span>nauðr</span></i>
+        <b>极渊帝国</b>
+        <p>极渊大陆的帝国、律法与并入之地</p>
+        <span class="cx-open">翻开此卷</span>
+      </div>
+    </a>
+    <a class="cx-card" data-v="2" href="#vol-2" data-cx-key="卷二" data-cx-name="恶魔诸邦" aria-expanded="false">
+      <i class="cx-glyph" aria-hidden="true">ᚦ</i>
+      <div class="cx-spine" aria-hidden="true"><i>ᚦ</i><b>恶魔诸邦</b><small>卷二</small></div>
+      <div class="cx-body">
+        <i class="cx-no">卷 二 · <span>þurs</span></i>
+        <b>恶魔诸邦</b>
+        <p>七大家族与魔族主大陆</p>
+        <span class="cx-open">翻开此卷</span>
+      </div>
+    </a>
+    <a class="cx-card" data-v="3" href="#vol-3" data-cx-key="附卷" data-cx-name="西南海域" aria-expanded="false">
+      <i class="cx-glyph" aria-hidden="true">ᛚ</i>
+      <div class="cx-spine" aria-hidden="true"><i>ᛚ</i><b>西南海域</b><small>附卷</small></div>
+      <div class="cx-body">
+        <i class="cx-no">附 卷 · <span>lögr</span></i>
+        <b>西南海域</b>
+        <p>灰潮、群岛与外海的管辖分层</p>
+        <span class="cx-open">翻开此卷</span>
+      </div>
+    </a>
   </nav>
+  <p class="cx-hint">轻触书脊展开 · 左右滑动切换 · 再点一次翻开</p>
 
-  <button class="cx-mapbtn" type="button">展开诸境全图 ⤢</button>
+  <button class="cx-mapbtn" type="button" data-open-map>展开诸境全图 ⤢</button>
   <a class="cx-down" href="#" aria-label="继续阅读">↓</a>
 </header>
+
+<script>
+(function () {
+  'use strict';
+  var d = document, w = window;
+  var cover = d.getElementById('cx-cover');
+  if (!cover) return;
+  var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 书脊：只响应点击，不再悬停展开 ---------- */
+  var wrap = cover.querySelector('.cx-cards');
+  var cards = [].slice.call(cover.querySelectorAll('.cx-card'));
+  function activate(card) {
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  }
+  function idx() { for (var i = 0; i < cards.length; i++) if (cards[i].classList.contains('is-active')) return i; return 0; }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (!c.classList.contains('is-active')) { e.preventDefault(); e.stopPropagation(); activate(c); }
+    });
+    c.addEventListener('keyup', function (e) { if (e.key === 'Tab') activate(c); });
+  });
+  var sx = null, sy = 0;
+  wrap.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  wrap.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      activate(cards[Math.max(0, Math.min(cards.length - 1, idx() + (dx < 0 ? 1 : -1)))]);
+    }
+  });
+  if (w.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    cover.querySelector('.cx-hint').textContent = '点击书脊展开 · 再点一次翻开此卷';
+  }
+
+  cover.querySelector('.cx-down').addEventListener('click', function (e) {
+    e.preventDefault();
+    w.scrollTo({ top: cover.offsetTop + cover.offsetHeight, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+/* ---------- 落雪（纯白、更大） ---------- */
+  var cv = cover.querySelector('.cx-snow');
+  var ctx = cv.getContext && cv.getContext('2d');
+  if (!ctx) return;
+  var W = 0, H = 0, flakes = [], crystals = [], raf = 0, last = 0, visible = true;
+
+  /* 先画好一颗柔边白雪，之后只贴图，手机上也流畅 */
+  var dot = d.createElement('canvas'); dot.width = dot.height = 64;
+  var dg = dot.getContext('2d'), g = dg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0,   'rgba(255,255,255,1)');
+  g.addColorStop(.45, 'rgba(255,255,255,.95)');
+  g.addColorStop(.7,  'rgba(255,255,255,.35)');
+  g.addColorStop(1,   'rgba(255,255,255,0)');
+  dg.fillStyle = g; dg.fillRect(0, 0, 64, 64);
+
+  function mk(init) {
+    var z = Math.random();                       /* 0 远 → 1 近 */
+    return { x: Math.random() * W, y: init ? Math.random() * H : -14,
+      r: 1.6 + z * z * 5, vy: .35 + z * 1.1, a: .75 + z * .25,
+      p: Math.random() * 6.28, sw: .3 + Math.random() * .9 };
+  }
+  function mkC(init) {
+    return { x: Math.random() * W, y: init ? Math.random() * H : -40,
+      r: 10 + Math.random() * 10, vy: .35 + Math.random() * .35,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .008,
+      p: Math.random() * 6.28, a: .85 + Math.random() * .15 };
+  }
+  function size() {
+    var nw = cover.clientWidth, nh = cover.clientHeight, dpr = Math.min(w.devicePixelRatio || 1, 2);
+    var rebuild = nw !== W;
+    W = nw; H = nh;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (rebuild) {
+      var n = Math.round(Math.min(130, Math.max(45, W * H / 7000)));
+      flakes = []; for (var i = 0; i < n; i++) flakes.push(mk(true));
+      crystals = []; for (var j = 0; j < (W < 600 ? 5 : 9); j++) crystals.push(mkC(true));
+    }
+  }
+  function crystal(c) {                          /* 六角雪晶，纯白 */
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.globalAlpha = c.a;
+    ctx.beginPath();
+    var b = c.r * .55, s = c.r * .28;
+    for (var k = 0; k < 6; k++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.moveTo(0, 0); ctx.lineTo(0, -c.r);
+      ctx.moveTo(0, -b); ctx.lineTo(-s, -b - s);
+      ctx.moveTo(0, -b); ctx.lineTo(s, -b - s);
+    }
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 4.5; ctx.stroke();  /* 外圈白晕 */
+    ctx.strokeStyle = '#fff';                  ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.restore();
+  }
+  function draw(t, k) {
+    ctx.clearRect(0, 0, W, H);
+    var wind = Math.sin(t * .00022) * .5 + Math.sin(t * .0009) * .15;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.p += .012 * k;
+      f.x += (wind * (.4 + f.r * .25) + Math.sin(f.p) * f.sw * .3) * k;
+      f.y += f.vy * k;
+      if (f.y > H + 14) { flakes[i] = f = mk(false); }
+      if (f.x > W + 14) f.x = -14; else if (f.x < -14) f.x = W + 14;
+      var sz = f.r * 2.8;
+      ctx.globalAlpha = f.a;
+      ctx.drawImage(dot, f.x - sz / 2, f.y - sz / 2, sz, sz);
+    }
+    for (var j = 0; j < crystals.length; j++) {
+      var c = crystals[j];
+      c.p += .008 * k; c.rot += c.vr * k;
+      c.x += (wind * 1.2 + Math.sin(c.p) * .35) * k;
+      c.y += c.vy * k;
+      if (c.y > H + 40) { crystals[j] = c = mkC(false); }
+      if (c.x > W + 40) c.x = -40; else if (c.x < -40) c.x = W + 40;
+      crystal(c);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(t) {
+    var k = last ? Math.min(3, (t - last) / 16.67) : 1;
+    last = t; draw(t, k);
+    raf = w.requestAnimationFrame(loop);
+  }
+  function start() { if (!raf && !reduce && visible && !d.hidden) { last = 0; raf = w.requestAnimationFrame(loop); } }
+  function stop() { if (raf) { w.cancelAnimationFrame(raf); raf = 0; } }
+
+  size();
+  if (reduce) { draw(0, 0); } else { start(); }
+
+  var rt;
+  w.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { size(); if (reduce) draw(0, 0); }, 150);
+  });
+  if ('IntersectionObserver' in w) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting; visible ? start() : stop();
+    }).observe(cover);
+  }
+  d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
+})();
+</script>
+
 
 <!-- 全屏环境微粒画布（书页外侧留白区） -->
 <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -2530,168 +2948,118 @@ body[data-theme="scroll"] .sheet{
 })();
 </script>
 
-<!-- ===== 诸境志 · 手机增强脚本（第二段）===== -->
+<!-- ===== 诸境志 · 手机增强脚本（新版）===== -->
 <script>
 (function () {
   'use strict';
-  var d = document, w = window, uid = 0;
+  var d = document, w = window;
   var cover = d.getElementById('cx-cover');
   if (!cover) return;
-
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var behavior = reduce ? 'auto' : 'smooth';
-  var norm = function (s) { return (s || '').replace(/\s+/g, ''); };
-  var isMine = function (el) { return el.closest && el.closest('#cx-cover,.cx-bar,.cx-drawer,.cx-back'); };
-  var visible = function (el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); };
-  var ensureId = function (el) { if (!el.id) el.id = 'cx-a' + (++uid); return el.id; };
+  var canHover = w.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* 展开目标所在的折叠：先处理 <details>，再兜底点击被隐藏块前面的标题 */
-  function reveal(el) {
-    var p = el;
-    while (p && p !== d.body) {
-      if (p.tagName === 'DETAILS' && !p.open) p.open = true;
-      p = p.parentElement;
-    }
-    if (visible(el)) return;
-    p = el;
-    while (p && p !== d.body) {
-      if (getComputedStyle(p).display === 'none' && p.previousElementSibling) p.previousElementSibling.click();
-      p = p.parentElement;
-    }
+  /* ---------- 一、三卷书脊：第一次点展开，第二次点翻开 ---------- */
+  var wrap = cover.querySelector('.cx-cards');
+  var cards = [].slice.call(cover.querySelectorAll('.cx-card'));
+  function activate(card) {
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
   }
-  function goTo(el) {
-    reveal(el);
-    setTimeout(function () { el.scrollIntoView({ behavior: behavior, block: 'start' }); }, 60);
+  function activeIndex() {
+    for (var i = 0; i < cards.length; i++) if (cards[i].classList.contains('is-active')) return i;
+    return 0;
   }
-
-  /* ---------- 一、封面：卡片复用原站已有的卷目锚点 ---------- */
-  function findVol(key, name) {
-    var links = d.querySelectorAll('a[href^="#"]'), i, a, h, t;
-    for (i = 0; i < links.length; i++) {
-      a = links[i]; h = a.getAttribute('href');
-      if (isMine(a) || h.length < 2) continue;
-      t = norm(a.textContent);
-      if (t.indexOf(key) > -1 && t.indexOf(name) > -1) {
-        try { var el = d.querySelector(h); if (el) return el; } catch (e) {}
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (!c.classList.contains('is-active')) {
+        e.preventDefault(); e.stopPropagation(); activate(c);
       }
-    }
-    var hs = d.querySelectorAll('h1,h2,h3');
-    for (i = 0; i < hs.length; i++) {
-      if (!isMine(hs[i]) && norm(hs[i].textContent).indexOf(name) > -1) return hs[i];
-    }
-    return null;
-  }
-  var vols = [];
-  [].forEach.call(cover.querySelectorAll('.cx-card'), function (card) {
-    var key = card.getAttribute('data-cx-key');
-    var el = findVol(key, card.getAttribute('data-cx-name'));
-    if (!el) { card.style.display = 'none'; return; }
-    card.setAttribute('href', '#' + ensureId(el));
-    el.classList.add('cx-anchor');
-    vols.push({ label: key, el: el });
-    card.addEventListener('click', function (e) { e.preventDefault(); goTo(el); });
+      /* 已展开的书脊：交给原站脚本切换到对应卷 */
+    });
+    if (canHover) c.addEventListener('mouseenter', function () { activate(c); });
+    c.addEventListener('keyup', function (e) { if (e.key === 'Tab') activate(c); });
   });
-  vols.sort(function (a, b) { return a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1; });
+  /* 左右滑动切换 */
+  var sx = null, sy = 0;
+  wrap.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  wrap.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      var i = Math.max(0, Math.min(cards.length - 1, activeIndex() + (dx < 0 ? 1 : -1)));
+      activate(cards[i]);
+    }
+  });
+  if (canHover) cover.querySelector('.cx-hint').textContent = '悬停展开 · 点击翻开此卷';
 
-  /* 「展开诸境全图」：直接点击原站已有的全屏按钮 */
-  cover.querySelector('.cx-mapbtn').addEventListener('click', function () {
-    var c = d.querySelectorAll('button,a,[role="button"],[onclick]'), i, t;
-    for (i = 0; i < c.length; i++) {
-      if (isMine(c[i])) continue;
-      t = c[i].textContent;
-      if (t.indexOf('全屏缩放查看') > -1 || t.indexOf('展开诸境全图') > -1) { c[i].click(); return; }
-    }
-  });
+  /* ↓：滚到封面正下方 */
   cover.querySelector('.cx-down').addEventListener('click', function (e) {
     e.preventDefault();
-    var next = cover.nextElementSibling;
-    if (next) next.scrollIntoView({ behavior: behavior, block: 'start' });
+    w.scrollTo({ top: cover.offsetTop + cover.offsetHeight, behavior: behavior });
   });
 
-  /* ---------- 四、导航条 + 目录抽屉 ---------- */
-  function volOf(el) {
-    var v = null;
-    vols.forEach(function (x) {
-      if (x.el === el || x.el.contains(el) || (x.el.compareDocumentPosition(el) & 4)) v = x.label;
-    });
-    return v;
+  /* ---------- 二、目录按钮 + 抽屉 ---------- */
+  var LABEL = { 'vol-1': '卷一 · 极渊帝国', 'vol-2': '卷二 · 恶魔诸邦', 'vol-3': '附卷 · 西南海域' };
+  function txt(el) {
+    var src = el.querySelector('.fold-title') || el;
+    var c = src.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.orig,.diamond'), function (n) { n.parentNode.removeChild(n); });
+    return c.textContent.replace(/\s+/g, ' ').trim();
   }
-  function clean(t) {
-    t = t.replace(/\s+/g, ' ').trim();
-    var m = t.match(/^[^A-Za-z\u00C0-\u024F]+/);
-    var s = (m && m[0].trim().length > 1) ? m[0].trim() : t;
-    s = s.replace(/[\s·（(]+$/, '');
-    return s.length > 22 ? s.slice(0, 22) + '…' : s;
-  }
-  var heads = [].filter.call(d.querySelectorAll('h1,h2,h3'), function (h) {
-    var t = norm(h.textContent);
-    return !isMine(h) && t && t.indexOf('诸境全图') < 0 &&
-      !h.closest('[class*="modal"],[class*="lightbox"],[class*="fullscreen"]');
-  }).map(function (h) {
-    ensureId(h); h.classList.add('cx-anchor');
-    return { el: h, lv: h.tagName === 'H3' ? 3 : 2, text: clean(h.textContent), vol: volOf(h) };
-  });
 
-  var bar = d.createElement('button');
-  bar.type = 'button'; bar.className = 'cx-bar';
-  bar.setAttribute('aria-label', '打开目录');
-  bar.innerHTML = '<span class="cx-bar-label">诸境志</span><span class="cx-bar-toc">目录 ☰</span>';
-  var label = bar.firstChild;
+  var toc = d.createElement('button');
+  toc.type = 'button'; toc.className = 'cx-toc'; toc.textContent = '☰ 目录';
 
   var drawer = d.createElement('div');
   drawer.className = 'cx-drawer';
   drawer.innerHTML = '<div class="cx-mask"></div><nav class="cx-panel" aria-label="目录">' +
-    '<div class="cx-panel-head">目 录<button class="cx-x" type="button" aria-label="关闭">✕</button></div></nav>';
-  var panel = drawer.querySelector('.cx-panel'), lastVol = '###';
-  heads.forEach(function (h) {
-    if (h.vol !== lastVol && h.vol) {
-      var v = d.createElement('div'); v.className = 'cx-vol'; v.textContent = h.vol; panel.appendChild(v);
-    }
-    lastVol = h.vol;
-    var a = d.createElement('a');
-    a.className = 'cx-item lv' + h.lv; a.href = '#' + h.el.id; a.textContent = h.text;
-    a.addEventListener('click', function (e) { e.preventDefault(); closeDrawer(); goTo(h.el); });
-    h.link = a; panel.appendChild(a);
-  });
-  d.body.appendChild(bar); d.body.appendChild(drawer);
+    '<div class="cx-panel-head">目 录<button class="cx-x" type="button" aria-label="关闭">✕</button></div>' +
+    '<a class="cx-home" href="#top">↑ 回到封面</a></nav>';
+  var panel = drawer.querySelector('.cx-panel');
+  var items = [];
 
-  function openDrawer() {
-    drawer.classList.add('is-open');
-    var cur = panel.querySelector('.is-cur');
-    if (cur) cur.scrollIntoView({ block: 'center' });
-  }
   function closeDrawer() { drawer.classList.remove('is-open'); }
-  bar.addEventListener('click', openDrawer);
+  [].forEach.call(d.querySelectorAll('.volume'), function (v) {
+    var h = d.createElement('div'); h.className = 'cx-vol'; h.textContent = LABEL[v.id] || ''; panel.appendChild(h);
+    [].forEach.call(v.querySelectorAll('h2[id], details.land-fold[id], h3[id^="branch-"]'), function (el) {
+      var a = d.createElement('a');
+      a.href = '#' + el.id;
+      a.className = 'cx-item' + (el.tagName === 'H2' ? '' : ' lv3');
+      a.textContent = txt(el);
+      a.addEventListener('click', closeDrawer);   /* 跳转交给原站脚本（会自动切卷、展开折叠） */
+      panel.appendChild(a);
+      items.push({ a: a, el: el, vol: v });
+    });
+  });
+  panel.querySelector('.cx-home').addEventListener('click', closeDrawer);
+  d.body.appendChild(toc); d.body.appendChild(drawer);
+
+  function markCurrent() {
+    var cur = null;
+    items.forEach(function (it) {
+      it.a.classList.remove('is-cur');
+      if (!it.vol.hidden && it.el.getBoundingClientRect().top < 140) cur = it;
+    });
+    if (cur) { cur.a.classList.add('is-cur'); cur.a.scrollIntoView({ block: 'center' }); }
+  }
+  toc.addEventListener('click', function () { drawer.classList.add('is-open'); markCurrent(); });
   drawer.querySelector('.cx-mask').addEventListener('click', closeDrawer);
   drawer.querySelector('.cx-x').addEventListener('click', closeDrawer);
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
-  if (heads.length < 3) bar.querySelector('.cx-bar-toc').style.display = 'none';
 
-  /* 封面滚出屏幕后才显示导航条 */
+  /* 封面离开屏幕后才显示目录按钮 */
   if ('IntersectionObserver' in w) {
     new IntersectionObserver(function (en) {
-      bar.classList.toggle('is-on', !en[0].isIntersecting);
+      toc.classList.toggle('is-on', !en[0].isIntersecting);
     }, { threshold: 0.05 }).observe(cover);
-  } else { bar.classList.add('is-on'); }
+  } else { toc.classList.add('is-on'); }
 
-  /* 当前位置：取已经越过导航条的最后一个标题（折叠中的标题跳过） */
-  var curH = null;
-  function updateLabel() {
-    var found = null;
-    for (var i = 0; i < heads.length; i++) {
-      if (!visible(heads[i].el)) continue;
-      if (heads[i].el.getBoundingClientRect().top < 72) found = heads[i]; else break;
-    }
-    if (found === curH) return;
-    if (curH && curH.link) curH.link.classList.remove('is-cur');
-    curH = found;
-    if (!found) { label.textContent = '诸境志'; return; }
-    found.link.classList.add('is-cur');
-    var t = found.text;
-    label.textContent = (found.vol && t.indexOf(found.vol) < 0) ? found.vol + ' · ' + t : t;
-  }
-
-  /* ---------- 四、返回原处 ---------- */
+  /* ---------- 三、返回原处 ---------- */
   var back = d.createElement('button');
   back.type = 'button'; back.className = 'cx-back'; back.textContent = '← 返回原处';
   d.body.appendChild(back);
@@ -2702,61 +3070,47 @@ body[data-theme="scroll"] .sheet{
     hideBack();
     if (backY !== null) w.scrollTo({ top: backY, behavior: behavior });
   });
-  /* 捕获阶段只记录位置，不拦截原站自己的跳转逻辑 */
   d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || isMine(a)) return;
-    var id = decodeURIComponent(a.getAttribute('href').slice(1));
-    var target = id && d.getElementById(id);
-    if (!target) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"], .map-pin[data-goto], .card.is-link[data-goto]');
+    if (!a || a.closest('#cx-cover')) return;
+    var id = a.dataset.goto || decodeURIComponent((a.getAttribute('href') || '').slice(1));
+    if (!id || !d.getElementById(id)) return;
     backY = w.scrollY;
     setTimeout(function () {
-      if (!visible(target)) { reveal(target); target.scrollIntoView({ behavior: behavior, block: 'start' }); }
-      setTimeout(function () {
-        landY = w.scrollY;
-        if (Math.abs(landY - backY) > w.innerHeight * 0.5) { back.classList.add('is-on'); armBack(); }
-      }, 600);
-    }, 350);
+      landY = w.scrollY;
+      if (Math.abs(landY - backY) > w.innerHeight * 0.5) { back.classList.add('is-on'); armBack(); }
+    }, 700);
   }, true);
-
-  /* 滚动：更新位置标签；返回按钮在离开落点较远时隐藏 */
   var ticking = false;
   w.addEventListener('scroll', function () {
     if (ticking) return; ticking = true;
     w.requestAnimationFrame(function () {
-      ticking = false; updateLabel();
+      ticking = false;
       if (back.classList.contains('is-on') && landY !== null) {
         if (Math.abs(w.scrollY - landY) > w.innerHeight * 1.5) hideBack(); else armBack();
       }
     });
   }, { passive: true });
-  updateLabel();
 
-  /* ---------- 五、表格自动加 data-label（不复制数据） ---------- */
-  [].forEach.call(d.querySelectorAll('table'), function (tb) {
-    if (isMine(tb) || tb.querySelector('[rowspan],[colspan]')) return;
+  /* ---------- 四、表格自动加 data-label（手机端变卡片） ---------- */
+  [].forEach.call(d.querySelectorAll('main table'), function (tb) {
     var head = tb.tHead && tb.tHead.rows[0];
-    if (!head) {
-      var r0 = tb.rows[0];
-      if (r0 && r0.querySelector('th') && !r0.querySelector('td')) { head = r0; r0.classList.add('cx-head'); }
-    }
-    if (!head) return;
+    if (!head || tb.querySelector('[rowspan],[colspan]')) return;
     var labels = [].map.call(head.cells, function (c) { return c.textContent.trim(); });
-    [].forEach.call(tb.rows, function (r) {
-      if (r === head || (tb.tHead && tb.tHead.contains(r))) return;
-      [].forEach.call(r.cells, function (c, i) {
-        if (!c.hasAttribute('data-label') && labels[i]) c.setAttribute('data-label', labels[i]);
+    [].forEach.call(tb.tBodies, function (body) {
+      [].forEach.call(body.rows, function (r) {
+        [].forEach.call(r.cells, function (c, i) { if (labels[i]) c.setAttribute('data-label', labels[i]); });
       });
     });
     tb.classList.add('cx-rtable');
   });
 
-  /* 超过 200 字的段落：手机端加大段距 */
-  [].forEach.call(d.querySelectorAll('p'), function (p) {
-    if (!isMine(p) && norm(p.textContent).length > 200) p.classList.add('cx-long');
+  /* 长段落加大段距 */
+  [].forEach.call(d.querySelectorAll('main p'), function (p) {
+    if (p.textContent.replace(/\s+/g, '').length > 200) p.classList.add('cx-long');
   });
 
-  /* 触屏设备：替换悬停提示 */
+  /* 触屏设备：替换"悬停"提示 */
   if (w.matchMedia('(hover: none)').matches) {
     var wk = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, null), n;
     while ((n = wk.nextNode())) {
