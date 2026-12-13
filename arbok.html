@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="x-poe-datastore-behavior" content="local_only">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d4cfc7">
+<title>卷三 · 编年 · 诸境志</title>
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion');</script>
+<script>
+(function(){var r=document.documentElement,s=false;
+var DEV=true; /* 调试用：每次刷新都重播全部动画。定稿后改成 false */
+if(DEV){try{sessionStorage.removeItem('arbokSplashSeen');
+  ['arbok.side','arbok.ink','arbok.lok','arbok.stamp'].forEach(function(k){localStorage.removeItem(k)});}catch(e){}}
+try{s=sessionStorage.getItem('arbokSplashSeen')==='1'}catch(e){}
+if(!s&&!location.hash)r.classList.add('splashing');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@400;500&family=Ma+Shan+Zheng&family=Cinzel:wght@600;700&family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+<style>
+/* =========================================================
+   一、变量
+   ========================================================= */
+:root{
+  --f-body:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+  --f-head:var(--f-body);
+  --f-kai:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;
+  --f-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-brush:"Ma Shan Zheng","LXGW WenKai","STKaiti",serif;
+  --f-en:"Lora",Georgia,"Times New Roman",serif;
+  --f-en-title:"Cinzel","Lora",Georgia,serif;
+  --f-rune:"Noto Sans Runic","Segoe UI Historic","Segoe UI Symbol",sans-serif;
+  --f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --redink:#3d342d;
+  --col:6.6rem;            /* 年份列宽 */
+}
+body[data-theme="ash"]{
+  --bg:#d4cfc7; --paper:#f9f6f0; --ink:#28221e; --muted:#72685e;
+  --line:#e3dbcf; --line-2:#cfc4b4;
+  --accent:#7a3b2c; --accent-soft:rgba(122,59,44,.26); --tint:#f2ede5;
+  --snow:92,80,70;
+  --c-south:#7a3b2c; --c-north:#4c5966; --c-clan:#8a6a35;
+}
+
+/* ===== 题引 · Völuspá 45 ===== */
+.vs-poem{margin:0}
+.vs-l{margin:.15rem 0!important;text-align:center!important}
+.vs-cz{display:inline-block;width:1.8em}
+.vs-w{cursor:pointer;border-radius:2px;padding:0 .08em;outline:none;transition:background .2s,color .2s}
+.vs-w:hover,.vs-w:focus-visible,.vs-w.on{background:var(--tint);color:var(--accent)}
+.vs-name{border-bottom:1px solid var(--accent-soft)}
+.vs-st{color:var(--accent);font-weight:600}
+.vs-h,.vs-z{transition:opacity .35s,color .35s}
+.vs.hl :is(.vs-h,.vs-z):not(.on){opacity:.28}
+.vs-z.on{color:var(--ink)}
+.vs-zh{font-family:var(--f-kai);color:var(--muted);margin:.7rem 0 0!important;text-align:center!important}
+.vs-ell{font:inherit;font-style:normal;color:var(--accent);background:none;border:0;padding:0 .15em;margin-left:.3em;cursor:pointer;letter-spacing:.1em}
+.motion .vs-ell{animation:vsBreath 2.4s ease-in-out infinite}
+@keyframes vsBreath{50%{opacity:.35}}
+.vs:not(.open) .vs-more,.vs.open .vs-less,.vs.open .vs-ell{display:none}
+.vs-gl{min-height:2.8em;margin:.9rem 0 0!important;font-family:var(--f-sans);font-size:.76rem;color:var(--muted);text-align:center!important;letter-spacing:.04em}
+.vs-gl b{font-family:var(--f-en);font-style:italic;font-weight:600;font-size:.95rem;color:var(--accent);margin-right:.6em;letter-spacing:0}
+.vs-gl small{display:block;font-size:.68rem;opacity:.85}
+
+/* 四世 */
+.vs-ages{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1.2rem 0 0}
+.vs-age{display:flex;flex-direction:column;align-items:center;line-height:1.35;opacity:.5}
+.vs-age i{font-family:var(--f-en);font-size:.82rem}
+.vs-age b{font-family:var(--f-sans);font-weight:500;font-size:.7rem;letter-spacing:.2em;padding-left:.2em}
+.vs-age.cur{opacity:1;color:var(--accent)}
+.vs-age.cur b::after{content:"";display:block;height:1.5px;margin-top:.2rem;background:currentColor}
+.vs-ages-c{flex-basis:100%;margin:.4rem 0 0!important;font-family:var(--f-kai);font-size:.8rem;color:var(--muted);text-align:center!important}
+
+/* 刻入 · 续读 */
+@keyframes vsInk{from{opacity:0;filter:blur(4px);transform:translateY(5px)}to{opacity:1;filter:none;transform:none}}
+@keyframes vsStave{0%{color:#ffb35c;text-shadow:0 0 14px #ff9a3c}40%{color:#e0782f;text-shadow:0 0 10px rgba(255,140,50,.75)}100%{color:var(--accent);text-shadow:none}}
+.motion .vs:not(.in) :is(.vs-l,.vs-zh){opacity:0}
+.motion .vs.in :is(.vs-l,.vs-zh),.motion .vs.open .vs-more{animation:vsInk 1.2s cubic-bezier(.3,.6,.2,1) var(--d,0s) both}
+.motion .vs.in .vs-st{animation:vsStave 1.8s ease-out calc(var(--d,0s) + .4s) both}
+
+@media (max-width:640px){
+  .vs-h{display:block}
+  .vs-cz{display:none}
+  .vs-l{margin:.55rem 0!important}
+}
+
+/* =========================================================
+   二、基础
+   ========================================================= */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 50%,rgba(40,32,26,.14))}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);transition:border-color .2s}
+a:hover{border-bottom-color:var(--accent)}
+p{margin:.75em 0;text-align:justify}
+b,strong{font-weight:600}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.orig{font-family:var(--f-en);font-style:italic;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-left:.55em;font-size:.86em}
+
+/* 导航 */
+.topnav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 8px 24px -18px rgba(0,0,0,.4);font-family:var(--f-sans)}
+.read-ribbon{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);pointer-events:none;transition:width .12s ease-out}
+.nav-row{display:flex;align-items:center;gap:1rem;max-width:1120px;margin:0 auto;padding:.55rem 1.2rem}
+.brand{font-family:var(--f-head);font-weight:900;letter-spacing:.25em;color:var(--ink);border:0;font-size:1.05rem}
+.vol-tabs{display:flex;gap:.3rem;margin-left:auto}
+.vol-tab{display:inline-block;border:1px solid transparent;font-size:.84rem;color:var(--muted);padding:.18rem .8rem;border-radius:999px;line-height:1.6;white-space:nowrap;transition:color .25s,background .25s,border-color .25s}
+.vol-tab:hover{color:var(--accent)}
+.vol-tab.active{color:var(--accent);border-color:var(--accent-soft);background:var(--tint)}
+#subnav{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none;max-width:1120px;margin:0 auto;padding:0 1.2rem .5rem;white-space:nowrap}
+#subnav::-webkit-scrollbar{display:none}
+.chip{font-size:.78rem;color:var(--muted);border:0;padding:.12rem .65rem;border-radius:3px;transition:all .25s}
+.chip:hover{color:var(--accent)}
+.chip.active{color:var(--paper);background:var(--accent)}
+
+/* 书页 */
+main{max-width:1120px;margin:3rem auto 5rem;padding:0 1.4rem;position:relative;z-index:1}
+.volume{position:relative;z-index:0}
+.volume::before,.volume::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:var(--paper);border:1px solid var(--line-2)}
+.volume::before{inset:10px -10px -10px 10px;filter:brightness(.95);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+.volume::after{inset:5px -5px -5px 5px;filter:brightness(.975)}
+.sheet{position:relative;padding:4.4rem 4.8rem 3.8rem;border:1px solid var(--line-2);background-color:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow:inset 0 1px 0 #fff,0 10px 22px -12px rgba(30,25,20,.22),0 40px 80px -40px rgba(30,25,20,.45)}
+.sheet::before{content:"";position:absolute;inset:14px;pointer-events:none;border:1px solid var(--line);outline:1px solid var(--accent-soft);outline-offset:-5px;opacity:.8}
+
+/* 卷首 */
+.vol-head{text-align:center;margin-bottom:2.8rem}
+.vol-no{font-family:var(--f-sans);font-size:.8rem;letter-spacing:.55em;padding-left:.55em;color:var(--muted)}
+.vol-title{font-family:var(--f-head);font-weight:900;font-size:clamp(2.2rem,6vw,3.2rem);margin:.15em 0;letter-spacing:.3em;padding-left:.3em;line-height:1.3}
+.vol-en{font-family:var(--f-en);font-style:italic;font-weight:600;letter-spacing:.1em;color:var(--accent);font-size:1.25rem}
+.vol-sub{font-family:var(--f-sans);font-size:.76rem;color:var(--muted);letter-spacing:.2em;margin-top:.2rem}
+.vol-glyph{color:var(--accent);font-size:1.2rem;letter-spacing:.3em;margin:1.1rem 0 .5rem;font-family:var(--f-rune)}
+.vol-lead{font-family:var(--f-kai);color:var(--muted);margin:0;text-align:center}
+@keyframes softUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes volForm{0%{opacity:0;filter:blur(5px);letter-spacing:.5em;padding-left:.5em}100%{opacity:1;filter:none;letter-spacing:.3em;padding-left:.3em}}
+.motion .vol-head .vol-no{animation:softUp .5s ease .05s both}
+.motion .vol-head .vol-title{animation:volForm .9s cubic-bezier(.16,.7,.2,1) .1s both}
+.motion .vol-head .vol-en,.motion .vol-head .vol-sub{animation:softUp .5s ease .35s both}
+.motion .vol-head .vol-glyph{animation:softUp .5s ease .45s both}
+.motion .vol-head .vol-lead{animation:softUp .5s ease .55s both}
+.splashing .vol-head *{animation-play-state:paused!important}
+@keyframes runeGlow{0%,100%{opacity:.35}50%{opacity:1;text-shadow:0 0 8px var(--accent-soft)}}
+.motion .rune{animation:runeGlow var(--t,6s) ease-in-out var(--d,0s) infinite}
+
+/* 通用组件 */
+.note{font-family:var(--f-kai);background:var(--tint);border-left:3px solid var(--accent);padding:.85rem 1.2rem;margin:1rem 0}
+.note p{margin:.3em 0}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.3rem;margin:1rem 0}
+.kv dt{font-family:var(--f-sans);font-weight:500;font-size:.86rem;color:var(--accent);padding-top:.22em;white-space:nowrap}
+.kv dd{margin:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.7}
+th{font-family:var(--f-sans);font-weight:500;text-align:left;background:var(--tint);color:var(--accent);white-space:nowrap}
+th,td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:600}
+.vol-end{text-align:center;font-family:var(--f-sans);letter-spacing:.5em;padding-left:.5em;color:var(--muted);margin:4rem 0 0;font-size:.84rem}
+
+details.fold{border:1px solid var(--line);background:var(--tint);margin:.75rem 0;transition:border-color .2s}
+details.fold:hover{border-color:var(--accent-soft)}
+details.fold[open]{background:var(--paper);border-left:3px solid var(--accent-soft)}
+summary.fold-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.15rem;user-select:none}
+summary.fold-sum::-webkit-details-marker{display:none}
+.fold-main{min-width:0;flex:1}
+.fold-no{display:block;font-family:var(--f-sans);font-size:.74rem;letter-spacing:.22em;color:var(--accent)}
+.fold-title{display:block;font-weight:600;font-size:1.12rem;letter-spacing:.04em;line-height:1.45}
+.fold-toggle{display:inline-flex;align-items:center;gap:.35rem;flex-shrink:0;font-family:var(--f-sans);font-size:.76rem;color:var(--accent);padding:.2rem .6rem;border-radius:999px;border:1px solid var(--accent-soft)}
+.fold-arrow{display:inline-block;transition:transform .2s;font-style:normal}
+details.fold[open] .fold-arrow{transform:rotate(90deg)}
+details.fold[open] .fold-label::after{content:"收起"}
+details.fold:not([open]) .fold-label::after{content:"展开"}
+.fold-body{padding:.3rem 1.25rem 1.2rem;border-top:1px dashed var(--line)}
+
+#totop{position:fixed;right:1.4rem;bottom:1.6rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);color:var(--accent);font-size:1.05rem;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(8px);transition:all .3s;z-index:60}
+#totop.show{opacity:1;pointer-events:auto;transform:none}
+
+/* 灰雪画布：浮在书页之上，不挡点击 */
+#ab-ash{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+html.splashing #ab-ash{z-index:1001}
+
+/* =========================================================
+   三、时间线
+   ========================================================= */
+.part-mark{display:flex;align-items:center;gap:1rem;font-family:var(--f-sans);font-size:.84rem;letter-spacing:.42em;color:var(--accent);margin:4.6rem 0 .5rem}
+.part-mark::before,.part-mark::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-2))}
+.part-mark::after{background:linear-gradient(90deg,var(--line-2),transparent)}
+.ab-era{text-align:center;margin:0 0 1.6rem}
+.ab-era-range{font-weight:600;font-size:1rem;letter-spacing:.15em}
+.ab-era-lead{font-family:var(--f-kai);color:var(--muted);text-align:center;margin:.2rem 0 0;font-size:.94rem}
+.ab-era-lead i{font-family:var(--f-en);color:var(--accent)}
+
+.ab-row{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:2.2rem;padding:1.3rem 0 1.2rem;border-top:1px solid var(--line);position:relative;--tc:var(--line-2)}
+.ab-blockbody{grid-column:1/-1;min-width:0}
+/* 竖线和圆点：只给事件条目 */
+article.ab-row::before{content:"";position:absolute;left:calc(var(--col) + 1.1rem);top:0;bottom:0;border-left:1px solid var(--line)}
+article.ab-row::after{content:"";position:absolute;left:calc(var(--col) + 1.1rem - 3.5px);top:1.78rem;width:8px;height:8px;border-radius:50%;background:var(--paper);border:1.5px solid var(--tc)}
+.tr-south{--tc:var(--c-south)} .tr-north{--tc:var(--c-north)} .tr-clan{--tc:var(--c-clan)}
+article.ab-row.tr-south::after,article.ab-row.tr-north::after,article.ab-row.tr-clan::after{background:var(--tc)}
+
+.ab-when{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.12rem;padding-top:.12rem;font-family:var(--f-sans);line-height:1.35}
+.ab-when b{font-family:var(--f-head);font-weight:600;font-size:1.04rem;color:var(--ink);letter-spacing:.02em}
+.ab-season{font-size:.74rem;color:var(--accent);letter-spacing:.1em}
+.ab-ago,.ab-k{font-size:.66rem;color:var(--muted)}
+.ab-main{min-width:0}
+.ab-track{display:inline-flex;align-items:center;gap:.45em;font-family:var(--f-sans);font-size:.68rem;letter-spacing:.22em;color:var(--tc);margin-bottom:.15rem}
+.ab-track::before{content:"";width:14px;height:2px;background:currentColor}
+.ab-title{font-weight:600;font-size:1.06rem;letter-spacing:.04em;line-height:1.5;margin:0 0 .3rem}
+.ab-body>p:first-child{margin-top:0}
+.ab-body>p:last-child{margin-bottom:0}
+.ab-note-s{font-family:var(--f-kai);font-size:.88rem;color:var(--muted);line-height:1.8}
+.ab-ref,.ab-echo-link{font-family:var(--f-sans);font-size:.72rem;margin-left:.4em;white-space:nowrap}
+
+/* 页边批注：显出前只留一道淡虚线 */
+.ab-side{grid-column:2;margin-top:.7rem;padding:.1rem 0 .1rem .95rem;border-left:2px solid var(--accent-soft);font-family:var(--f-kai);font-size:.88rem;line-height:1.75;color:var(--muted);min-height:1.75em;transition:border-color .8s}
+.ab-side:empty{display:none}
+.tl:not(.side-on) .ab-side{border-left:2px dashed var(--line-2)}
+.ab-side>*{opacity:0;visibility:hidden}
+.side-on .ab-side>*{opacity:1;visibility:visible}
+.motion .side-on:not(.side-static) .ab-side>*{animation:inkSeep 2s cubic-bezier(.3,.6,.2,1) var(--sd,0s) both}
+@keyframes inkSeep{0%{opacity:0;visibility:visible;filter:blur(5px)}60%{opacity:.7;filter:blur(1px)}100%{opacity:1;visibility:visible;filter:none}}
+.ab-s{margin:0 0 .4rem;text-align:left}
+.ab-s:last-child{margin-bottom:0}
+.ab-stag{font-family:var(--f-sans);font-size:.68rem;letter-spacing:.12em;color:var(--accent);margin-right:.6em}
+.ab-endrule{display:block;border-top:3px double var(--ink);width:5em;margin-top:.5rem}
+
+/* 涂黑 */
+.rd{color:transparent;user-select:none;-webkit-user-select:none;cursor:default;font-size:.85em;letter-spacing:0;padding:0 .04em;border-radius:2px;
+  background:linear-gradient(var(--redink),var(--redink)) no-repeat 0 58%/0% 68%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;filter:url(#ab-rough)}
+html:not(.motion) .rd,.rd.inked{background-size:100% 68%}
+.motion .rd{transition:background-size .55s cubic-bezier(.65,0,.3,1),text-shadow .25s}
+.rd-g.flash{text-shadow:0 0 5px rgba(70,60,52,.8)}
+.rd-now{background-size:100% 0%}
+.motion .rd-now{transition:background-size 4.2s cubic-bezier(.2,.6,.2,1)}
+.ab-thin{display:block;height:.8em;width:9em;background:var(--redink);filter:url(#ab-rough);transform-origin:left;transform:scaleX(0)}
+.motion .ab-thin{transition:transform 2.6s cubic-bezier(.4,0,.2,1)}
+.ab-thin.inked,html:not(.motion) .ab-thin{transform:none}
+.rd.instant,.ab-thin.instant{transition:none!important}
+
+/* 法则注释 */
+.ab-term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1px dotted var(--accent);cursor:pointer}
+.ab-term.on{color:var(--accent)}
+.ab-lawnote{font-size:.93rem}
+.ab-lawnote>b{display:block;font-family:var(--f-sans);font-weight:500;font-size:.76rem;letter-spacing:.2em;color:var(--accent)}
+
+/* 跳跃 */
+.ab-gap{text-align:center;padding:1.5rem 0;font-family:var(--f-kai);color:var(--muted);letter-spacing:.3em;border-top:1px solid var(--line)}
+.ab-gap::before,.ab-gap::after{content:"";display:block;width:1px;height:2.4rem;margin:0 auto;background:repeating-linear-gradient(180deg,var(--muted) 0 2px,transparent 2px 7px);opacity:.5}
+.ab-gap span{display:block;margin:.6rem 0;font-size:.92rem}
+
+/* 单页 */
+.ab-page{border-top:1px solid var(--line);padding:4.6rem 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ab-page>*{max-width:33rem;width:100%}
+.ab-page-no{font-family:var(--f-sans);letter-spacing:.5em;padding-left:.5em;color:var(--accent);font-size:.78rem}
+.ab-page-when{font-family:var(--f-sans);font-size:.74rem;color:var(--muted);letter-spacing:.1em;margin-top:.2rem}
+.sheet .ab-page-title{font-weight:600;font-size:1.7rem;letter-spacing:.3em;padding-left:.3em;margin:.6rem 0 1.5rem}
+.ab-words{font-family:var(--f-kai)!important;text-align:center!important;margin:1.4rem 0;color:var(--muted)}
+.ab-words span{display:block;font-family:var(--f-en);font-style:italic;font-weight:500;font-size:1.12rem;color:var(--ink);margin-bottom:.15rem}
+
+/* 引诗 · 小标题 · 评述 */
+.ab-verse{margin:.4rem 0 1.2rem;text-align:center}
+.ab-verse p{text-align:center;margin:.3rem auto;max-width:34rem}
+.ab-verse .on{font-family:var(--f-en);font-style:italic;font-size:1.02rem;line-height:1.75}
+.ab-verse .zh{font-family:var(--f-kai);color:var(--muted);font-size:.92rem}
+.ab-verse figcaption{font-family:var(--f-en-title);font-size:.72rem;letter-spacing:.18em;color:var(--accent)}
+.ab-h{display:block;font-family:var(--f-sans);font-size:.76rem;letter-spacing:.3em;color:var(--accent);margin:.2rem 0 .7rem}
+.ab-q{font-family:var(--f-kai);font-size:1.12rem;letter-spacing:.3em;color:var(--accent);text-align:center!important}
+.ab-comment{border-left:3px solid var(--accent);padding:.8rem 1.3rem;background:var(--tint);font-family:var(--f-kai)}
+.ab-comment p{margin:.3rem 0}
+
+/* 潮期未至 */
+.ab-tide{display:grid;grid-template-columns:4.4rem 1fr 1fr;border:1px solid var(--line)}
+.ab-tide>div{padding:.85rem 1.1rem;border-top:1px solid var(--line)}
+.tide-hd{border-top:0!important;padding:.5rem 1.1rem!important;background:var(--tint);font-family:var(--f-sans);font-size:.74rem;letter-spacing:.2em;color:var(--muted)}
+.tide-hd+.tide-hd,.tide-c{border-left:1px solid var(--line)}
+.tide-k{font-family:var(--f-sans);font-size:.72rem;letter-spacing:.15em;color:var(--accent);background:var(--tint)}
+.tide-c p{margin:0;text-align:left;font-size:.94rem;line-height:1.85}
+.tide-q{margin-top:.5rem!important;padding-left:.75rem;border-left:2px solid var(--accent-soft);font-family:var(--f-kai);color:var(--accent)}
+
+/* 生卒图 */
+.ab-fig-cap{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-family:var(--f-sans);font-size:.78rem;color:var(--muted);margin:.2rem 0 1rem}
+.ab-fig-cap b{color:var(--ink);font-weight:500}
+.lf{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.lf-inner{min-width:640px;position:relative;padding-bottom:1.7rem}
+.lf-axis{position:relative;height:1.4rem;margin-left:10.5rem;border-bottom:1px solid var(--line-2);font-family:var(--f-sans);font-size:.62rem;color:var(--muted)}
+.lf-axis span{position:absolute;bottom:.15rem;transform:translateX(-50%)}
+.lf-row{position:relative;z-index:1;display:grid;grid-template-columns:10.5rem 1fr;align-items:center;min-height:2.7rem;border-bottom:1px solid var(--line)}
+.lf-name{font-weight:600;font-size:.86rem;line-height:1.3;padding-right:.8rem}
+.lf-name small{display:block;font-family:var(--f-sans);font-weight:400;font-size:.63rem;color:var(--muted)}
+.lf-track{position:relative;height:2.7rem}
+.lf-bar{position:absolute;top:1.45rem;height:6px;border-radius:3px}
+.lf-bar.live::after{content:"";position:absolute;right:-7px;top:-2.5px;border-left:7px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+.lf-pact{position:absolute;top:1.02rem;border-top:1.5px solid var(--accent);opacity:.55}
+.lf-x{position:absolute;top:.5rem;transform:translateX(-50%);font-family:var(--f-sans);font-size:.66rem;line-height:1;color:var(--accent)}
+.lf-marks{position:absolute;left:10.5rem;right:0;top:1.4rem;bottom:1.7rem;pointer-events:none;z-index:0}
+.lf-grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.7}
+.lf-mark{position:absolute;top:0;bottom:0;border-left:1px dashed var(--accent-soft)}
+.lf-mark span{position:absolute;bottom:-1.4rem;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-sans);font-size:.63rem;color:var(--accent)}
+.motion .lf-bar{transform:scaleX(0);transform-origin:left;transition:transform 1.5s cubic-bezier(.3,.6,.2,1) var(--ld,0s)}
+.motion .lf-pact,.motion .lf-x{opacity:0;transition:opacity .6s ease calc(var(--ld,0s) + .9s)}
+.lf.in .lf-bar{transform:none}
+.lf.in .lf-pact{opacity:.55}.lf.in .lf-x{opacity:1}
+
+/* 隐世 */
+.ab-lands{list-style:none;padding:0;margin:.3rem 0;border-top:1px solid var(--line)}
+.ab-lands li{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1.3rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.ab-lands .nm{font-weight:600;line-height:1.5}
+.ab-lands .nm small{display:block;font-family:var(--f-sans);font-weight:400;font-size:.72rem;color:var(--accent)}
+.ab-lands p{margin:0;font-size:.95rem}
+.ab-still{position:relative;height:32vh;min-height:13rem}
+.ab-tick{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.ab-tick span{position:absolute;left:0;top:-.6rem;font-family:var(--f-sans);font-size:.6rem;color:var(--muted);background:var(--paper);padding-right:.5rem;line-height:1.2}
+.ab-still-cap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;font-family:var(--f-kai);color:var(--muted);text-align:center!important;margin:0 auto;max-width:24rem;background:var(--paper);padding:.5rem 1rem}
+
+/* 卷宗 */
+.ab-dossier{--d-ink:#2a2925;--d-line:#cbc1a8;--d-red:#a3261c;position:relative;margin:.3rem 0;padding:2.3rem 2.5rem 2.5rem;
+  background:#ebe5d6 repeating-linear-gradient(180deg,transparent 0 1.9rem,rgba(60,50,30,.055) 1.9rem calc(1.9rem + 1px));
+  color:var(--d-ink);font-family:var(--f-sans);font-size:.9rem;line-height:1.85;border:1px solid var(--d-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px -18px rgba(40,30,10,.5)}
+.ab-dossier p{text-align:left}
+.ds-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem;font-size:.72rem;letter-spacing:.14em;color:#6b6352;border-bottom:1px solid var(--d-line);padding:0 12rem .6rem 0}
+.ds-mark{position:absolute;top:1rem;right:1.3rem;transform:rotate(6deg);font-family:var(--f-head);font-weight:900;font-size:1.2rem;line-height:1.2;letter-spacing:.3em;padding:.18em .3em .18em .6em;color:var(--d-red);border:2.5px solid currentColor;border-radius:3px;outline:1px solid currentColor;outline-offset:-6px;opacity:.85;mix-blend-mode:multiply;filter:url(#ab-stamp);pointer-events:none}
+.motion .ds-mark:not(.stamped){opacity:0}
+.motion .ds-mark.stamped:not(.instant){animation:stampHit .55s cubic-bezier(.5,0,.4,1) both}
+@keyframes stampHit{0%{opacity:0;transform:translateY(-16px) scale(1.9) rotate(-4deg)}55%{opacity:.95;transform:scale(.94) rotate(7deg)}72%{transform:scale(1.03) rotate(5.5deg)}100%{opacity:.85;transform:rotate(6deg)}}
+.motion .ab-dossier.thud{animation:thud .3s ease .3s}
+@keyframes thud{30%{transform:translateY(2px)}65%{transform:translateY(-.5px)}}
+.sheet .ds-title{font-family:var(--f-head);font-weight:600;color:var(--d-ink);font-size:1.4rem;margin:1.3rem 0 0}
+.ds-code{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;color:#6b6352}
+.ab-dossier .table-wrap{border-color:var(--d-line);background:rgba(255,255,255,.3)}
+.ab-dossier table{font-size:.82rem}
+.ab-dossier th{background:rgba(60,50,30,.07);color:#5a5244}
+.ab-dossier th,.ab-dossier td{border-color:var(--d-line)}
+.ab-dossier td:first-child{font-family:var(--f-mono);font-weight:400;font-size:.78rem}
+.sheet .ds-h{font-family:var(--f-sans);font-weight:500;font-size:.82rem;letter-spacing:.2em;color:#5a5244;margin:1.8rem 0 .3rem}
+.ds-steps{margin:.4rem 0}
+.ds-steps dt{font-weight:500;color:#5a5244;font-size:.8rem;margin-top:.7rem;letter-spacing:.08em}
+.ds-steps dd{margin:0 0 0 1rem}
+.ds-aside{color:#7a7060;font-size:.82rem}
+.ds-st{display:inline-block;font-size:.7rem;padding:0 .5em;border:1px solid;border-radius:2px;white-space:nowrap;line-height:1.7}
+.ds-burnt{color:#7a6f60;border-color:#b5aa94}
+.ds-kept{color:var(--d-red);border-color:var(--d-red)}
+.ds-sealed{color:var(--d-ink);border-style:dashed}
+.ds-lok{position:relative;margin:2.3rem auto 0;max-width:19rem;min-height:15rem;border:1px solid var(--d-line);background:#f3eee1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.2rem 1rem 1.6rem;box-shadow:0 8px 18px -12px rgba(40,30,10,.45)}
+.ds-lok-code{position:absolute;top:.55rem;left:.8rem;font-family:var(--f-mono);font-size:.66rem;color:#7a7060}
+.ds-lok-word{font-family:var(--f-head);font-weight:900;font-size:2rem;letter-spacing:.6em;padding-left:.6em;color:var(--d-ink)}
+.ds-seal{width:4.8rem;height:4.8rem;margin-top:1.1rem;transform:rotate(-8deg)}
+.motion .ds-lok:not(.sealed) .ds-lok-word,.motion .ds-lok:not(.sealed) .ds-seal{opacity:0}
+.motion .ds-lok.sealed:not(.instant) .ds-lok-word{animation:softUp .9s ease both}
+.motion .ds-lok.sealed:not(.instant) .ds-seal{animation:sealDrop .55s cubic-bezier(.3,1.45,.5,1) 1.2s both}
+@keyframes sealDrop{from{opacity:0;transform:scale(1.8) rotate(-16deg)}to{opacity:1;transform:rotate(-8deg)}}
+
+@keyframes abFlash{0%{background:var(--accent-soft)}100%{background:transparent}}
+.ab-flash{animation:abFlash 1.2s ease-out}
+
+/* =========================================================
+   四、窄屏
+   ========================================================= */
+@media (max-width:860px){
+  .sheet{padding:3rem 2rem 2.6rem}
+  .ab-tide{grid-template-columns:1fr}
+  .tide-hd{display:none}
+  .tide-c{border-left:0}
+  .tide-k{padding:.35rem .9rem!important}
+  .tide-c::before{content:attr(data-src);display:block;margin-bottom:.2rem;font-family:var(--f-sans);font-size:.66rem;letter-spacing:.15em;color:var(--muted)}
+  .ab-lands li{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px;line-height:1.9}
+  main{margin:1.2rem auto 4rem;padding:0 .65rem}
+  .volume::before{inset:6px -4px -6px 4px}
+  .volume::after{inset:3px -2px -3px 2px}
+  .sheet{padding:2.4rem 1.15rem 2.2rem}
+  .sheet::before{inset:6px;outline-offset:-4px}
+
+  .brand{display:none}
+  .nav-row{padding:.45rem .7rem}
+  .vol-tabs{margin:0;width:100%;justify-content:space-between}
+  .vol-tab{font-size:.8rem;padding:.3rem .7rem}
+  .vt-long{display:none}
+  #subnav{padding:0 .7rem .45rem}
+  .chip{padding:.3rem .7rem;font-size:.8rem}
+
+  .part-mark{margin:3.2rem 0 .4rem;letter-spacing:.28em;font-size:.8rem}
+
+  /* 时间线：竖线移到最左 */
+  .ab-row{grid-template-columns:minmax(0,1fr);row-gap:.3rem;padding:1rem 0 1rem}
+  article.ab-row{padding-left:1.25rem}
+  article.ab-row::before{left:.3rem}
+  article.ab-row::after{left:calc(.3rem - 3.5px);top:1.42rem}
+  .ab-when{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;text-align:left;gap:.1rem .7rem}
+  .ab-side{grid-column:1}
+  .ab-title{font-size:1.02rem}
+
+  .ab-page{padding:2.8rem 0}
+  .sheet .ab-page-title{font-size:1.45rem;letter-spacing:.18em;padding-left:.18em}
+  .ab-verse .on{font-size:.95rem}
+  .ab-q{letter-spacing:.15em}
+  .kv{grid-template-columns:1fr;gap:.05rem}
+  .kv dd{margin-bottom:.65rem}
+
+  .ab-dossier{padding:1.5rem 1rem 1.8rem}
+  .ds-mark{top:.6rem;right:.6rem;font-size:.74rem;letter-spacing:.12em;padding:.12em .3em .12em .42em;border-width:2px;outline-offset:-4px}
+  .ds-head{padding:1.9rem 0 .6rem}
+  .sheet .ds-title{font-size:1.2rem}
+  .ab-dossier table{font-size:.78rem}
+  .ds-lok-word{font-size:1.6rem}
+
+  #totop{right:calc(.9rem + env(safe-area-inset-right));bottom:calc(.9rem + env(safe-area-inset-bottom))}
+}
+
+/* 生卒图 · 手机：每人两行，不再横向滚动 */
+@media (max-width:640px){
+  .lf{overflow:visible}
+  .lf-inner{min-width:0;padding-bottom:1.8rem}
+  .lf-axis{margin-left:0;font-size:.58rem}
+  .lf-axis span:nth-child(even){display:none}
+  .lf-marks{left:0}
+  .lf-mark:last-child span{transform:translateX(-100%);padding-right:.25rem}
+  .lf-row{display:block;min-height:0;padding-top:.55rem}
+  .lf-name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .6rem;padding:0;font-size:.82rem;background:var(--paper)}
+  .lf-name small{display:inline;font-size:.6rem}
+  .lf-track{height:1.5rem}
+  .lf-bar{top:.9rem;height:5px}
+  .lf-pact{top:.52rem}
+  .lf-x{top:.15rem;font-size:.6rem}
+  .ab-fig-cap{font-size:.72rem}
+}
+
+/* =========================================================
+   五、扉页
+   ========================================================= */
+html:not(.splashing) #splash{display:none}
+html.splashing,html.splashing body{overflow:hidden;height:100%}
+#splash{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);
+  background:radial-gradient(120% 85% at 50% 32%,#faf8f3 0%,#efebe4 55%,#dcd6cc 100%);color:var(--ink);touch-action:none;transition:opacity .8s ease,visibility 0s linear .8s}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-frame{position:relative;width:100%;max-width:520px;height:100%;max-height:860px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  padding:clamp(1.4rem,5vh,3rem) clamp(1.2rem,6vw,2.6rem) clamp(1.3rem,4.5vh,2.6rem);border:1px solid var(--line-2);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.sp-frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--accent-soft);pointer-events:none}
+#splash.out .sp-frame{transform:scale(1.035);filter:blur(4px)}
+.sp-mid{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.1rem,4vh,2.2rem)}
+.sp-head{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:clamp(.4rem,1.4vh,.75rem);width:100%}
+.sp-orn{display:flex;align-items:center;gap:.7rem;width:min(78%,300px);color:var(--accent)}
+.sp-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent-soft) 30%,var(--accent-soft) 70%,transparent)}
+.sp-orn span{font-size:.5rem}
+.sp-vol{font-family:var(--f-sans);font-size:.78rem;letter-spacing:.6em;padding-left:.6em;color:var(--muted)}
+.sp-title{font-family:var(--f-head);font-weight:900;line-height:1.15;white-space:nowrap;font-size:clamp(2.6rem,min(14vw,9vh),4.4rem);letter-spacing:.5em;padding-left:.5em}
+.sp-en{font-family:var(--f-en);font-style:italic;font-weight:600;font-size:clamp(.95rem,3vw,1.1rem);letter-spacing:.2em;padding-left:.2em;color:var(--accent)}
+.sp-sub{font-family:var(--f-sans);font-size:.7rem;letter-spacing:.3em;color:var(--muted)}
+.sp-epi{margin:0;max-width:25rem;display:flex;flex-direction:column;gap:.55rem;position:relative;z-index:1}
+.sp-epi p{margin:0;text-align:center;text-wrap:balance}
+.sp-epi-on{font-family:var(--f-en);font-style:italic;font-weight:500;font-size:clamp(.9rem,3.4vw,1.02rem);line-height:1.65}
+.sp-epi-zh{font-family:var(--f-kai);color:var(--muted);font-size:clamp(.78rem,2.9vw,.88rem);line-height:1.8}
+.sp-epi-src{font-family:var(--f-en-title);font-size:.72rem;letter-spacing:.18em;color:var(--accent)}
+.sp-toc{list-style:none;margin:0;padding:.75rem 0 0;display:flex;width:100%;max-width:360px;border-top:1px solid var(--line-2);position:relative;z-index:1}
+.sp-toc li{flex:1;display:flex;flex-direction:column;gap:.15rem;font-size:.88rem;letter-spacing:.08em}
+.sp-toc li+li{border-left:1px solid var(--line-2)}
+.sp-toc b{font-family:var(--f-sans);font-weight:500;font-size:.68rem;color:var(--accent)}
+.sp-foot{display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
+.sp-bar{width:58%;max-width:220px;height:1px;background:var(--line-2);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+#sp-enter{position:relative;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  font-family:var(--f-head);font-weight:600;font-size:1rem;letter-spacing:.6em;padding:.72rem 1.6rem .72rem calc(1.6rem + .6em);min-width:11rem;color:var(--accent);background:var(--paper);
+  border:1px solid var(--accent-soft);border-radius:2px;cursor:pointer;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--accent-soft)}
+#sp-enter:disabled{opacity:.5;cursor:default}
+#sp-enter::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:linear-gradient(90deg,var(--accent-soft),var(--accent));transform:scaleX(var(--hold,0));transform-origin:left}
+#sp-enter.holding{color:var(--ink)}
+.motion #sp-enter.ready{animation:spBreath 2.6s ease-in-out infinite}
+@keyframes spBreath{50%{box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--accent-soft),0 0 20px -2px var(--accent-soft)}}
+.sp-hint{font-family:var(--f-sans);font-size:.7rem;letter-spacing:.3em;color:var(--muted);min-height:1.2em}
+.sp-hint.nudge{animation:nudge .45s ease}
+@keyframes nudge{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.sp-aurora{position:absolute;left:-15%;right:-15%;top:-12%;height:62%;pointer-events:none;transform:translate3d(calc(var(--px,0)*-36px),calc(var(--py,0)*-18px),0);transition:transform .8s ease-out;
+  -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.sp-aurora i{position:absolute;top:0;height:100%;width:42%;border-radius:50%;filter:blur(36px);opacity:.34;background:linear-gradient(180deg,transparent,var(--c) 45%,transparent);transform:skewX(-18deg);transition:opacity .45s}
+.sp-aurora i:nth-child(1){--c:#c08a6e;left:4%}
+.sp-aurora i:nth-child(2){--c:#9a8f86;left:32%;opacity:.28}
+.sp-aurora i:nth-child(3){--c:#7d6070;left:60%;opacity:.22}
+.motion .sp-aurora i{animation:aurora 16s ease-in-out infinite alternate}
+.motion .sp-aurora i:nth-child(2){animation-duration:21s;animation-delay:-6s}
+.motion .sp-aurora i:nth-child(3){animation-duration:26s;animation-delay:-11s}
+@keyframes aurora{0%{transform:skewX(-18deg) translateX(-8%) scaleY(.85)}50%{transform:skewX(-8deg) translateX(6%) scaleY(1.1)}100%{transform:skewX(-24deg) translateX(14%) scaleY(.95)}}
+.sp-runes,.sp-ring text{font-family:var(--f-rune)}
+.sp-runes{position:relative;z-index:1;display:flex;justify-content:center;gap:.6em;font-size:.95rem}
+.sp-runes span{display:inline-block;cursor:help;color:var(--accent);opacity:.7;transition:all .25s}
+.sp-runes span:hover,.sp-runes span.on{opacity:1;color:#b0562a;text-shadow:0 0 10px rgba(224,138,60,.55);transform:translateY(-2px)}
+.motion .sp-runes span:not(.carved){animation:runeCarve .9s ease-out both;animation-delay:calc(.2s + var(--i,0)*.15s)}
+@keyframes runeCarve{0%{opacity:0;transform:scale(1.6);filter:blur(4px);color:#ffb35c;text-shadow:0 0 14px #ff9a3c}35%{opacity:1;transform:scale(1);filter:none;color:#e0782f;text-shadow:0 0 12px rgba(255,140,50,.8)}100%{opacity:.7;color:var(--accent);text-shadow:none}}
+.sp-rune-tip{position:absolute;top:calc(100% + .4rem);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font-family:var(--f-sans);font-size:.72rem;letter-spacing:.06em;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.sp-rune-tip.show{opacity:1;transform:translate(-50%,0)}
+.sp-rune-tip b{font-family:var(--f-en);font-style:italic;font-weight:600;color:var(--accent);margin-right:.5em}
+.sp-ring{position:absolute;left:50%;top:50%;z-index:-1;width:min(88vw,56vh,25rem);aspect-ratio:1;pointer-events:none;color:var(--accent);transform:translate(calc(-50% + var(--px,0)*12px),calc(-50% + var(--py,0)*12px));transition:transform .8s ease-out}
+.sp-ring circle{fill:none;stroke:currentColor}
+.sp-ring .c-outer{stroke-width:1;opacity:.4}.sp-ring .c-dash{stroke-width:.8;opacity:.3;stroke-dasharray:2 6}.sp-ring .c-inner{stroke-width:1;opacity:.35}
+.sp-ring text{fill:currentColor;font-size:17px;text-anchor:middle;dominant-baseline:central;opacity:.24;transition:opacity .25s,fill .25s}
+.sp-ring text.key{opacity:.5}
+.sp-ring text.lit{opacity:1;fill:#c4642c;filter:url(#sp-glow)}
+@keyframes slowSpinCW{to{transform:rotate(360deg)}}
+.motion .sp-ring .spin{animation:slowSpinCW 140s linear infinite;transform-origin:200px 200px}
+.motion .sp-ring .c-outer,.motion .sp-ring .c-inner{stroke-dasharray:1;stroke-dashoffset:1;animation:ringDraw 2.2s cubic-bezier(.4,0,.2,1) .2s forwards}
+.motion .sp-ring .c-inner{animation-delay:.55s}
+@keyframes ringDraw{to{stroke-dashoffset:0}}
+#splash.burst .sp-ring{transform:translate(-50%,-50%) scale(1.18);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s ease .1s}
+#splash.burst .sp-aurora i{opacity:.7}
+.motion .sp-title{animation:spTitle 1.8s cubic-bezier(.16,.7,.2,1) .3s both}
+@keyframes spTitle{from{opacity:0;filter:blur(10px);letter-spacing:.9em;padding-left:.9em}to{opacity:1;filter:none;letter-spacing:.5em;padding-left:.5em}}
+.motion .sp-vol,.motion .sp-en,.motion .sp-sub{animation:softUp 1s ease .95s both}
+.motion .sp-epi{animation:softUp 1.1s ease 1.25s both}
+.motion .sp-toc{animation:softUp 1s ease 1.7s both}
+.motion .sp-foot{animation:softUp 1s ease 1.9s both}
+@media (max-height:700px){.sp-toc{display:none}}
+@media (max-height:560px){.sp-epi-zh,.sp-runes{display:none}}
+
+
+/* 序 · 王族 */
+.rp{margin:0 0 1rem}
+.rp-lead{font-family:var(--f-kai);color:var(--muted);text-align:center!important;margin:.2rem 0 1.6rem}
+.rp .fold-body p{text-indent:2em}
+.rp .fold-body .ab-h{margin-top:1.4rem}
+.rp-tag{display:inline-block;font-family:var(--f-sans);font-size:.68rem;letter-spacing:.1em;color:var(--accent);border:1px solid var(--accent-soft);border-radius:2px;padding:0 .45em;margin-left:.5em;vertical-align:.12em;line-height:1.7;font-weight:400}
+.rp-group{font-family:var(--f-sans);font-size:.74rem;letter-spacing:.35em;color:var(--muted);margin:1.8rem 0 .4rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+@media (max-width:720px){.rp .fold-body{padding:.2rem .9rem 1rem}}
+
+
+/* 序 · 王族 · 谱系图 */
+.rp-tree{margin:.4rem 0 1.6rem}
+.rp-tree-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rp-tree-scroll::-webkit-scrollbar{display:none}
+.rp-tree svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--f-sans);overflow:visible;user-select:none;-webkit-user-select:none}
+.rp-tree .e{fill:none;stroke:var(--line-2);stroke-width:1.3}
+.rp-tree .e.pact{stroke:var(--accent);stroke-width:1.6;opacity:.8}
+.rp-tree .e.cut{stroke:var(--muted);opacity:.5}
+.rp-tree .e.sib{stroke-dasharray:2 4}
+.rp-tree .e.troth{stroke-dasharray:5 4}
+.rp-tree .e.oath{stroke:#b0562a;stroke-width:1.3;stroke-dasharray:1 3.5;stroke-linecap:round}
+.rp-tree .hit-e{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.rp-tree .ea{font-size:10px;fill:var(--muted);text-anchor:middle;letter-spacing:.04em}
+.rp-tree .ea[data-id]{fill:#b0562a;cursor:pointer}
+.rp-tree .cx{fill:var(--accent);font-size:11px;dominant-baseline:central}
+.rp-tree .nd{cursor:pointer;outline:none}
+.rp-tree .nd .hit{fill:transparent}
+.rp-tree .nd .dot{stroke:var(--paper);stroke-width:2;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.rp-tree .nd:hover .dot,.rp-tree .nd.on .dot,.rp-tree .nd:focus-visible .dot{transform:scale(1.4)}
+.rp-tree .nd .nm{font-family:var(--f-en);font-style:italic;font-weight:600;font-size:13px;fill:var(--ink);text-anchor:middle}
+.rp-tree .nd .sb{font-size:9.5px;fill:var(--muted);text-anchor:middle;letter-spacing:.06em}
+.rp-tree .nd.faint .nm{font-family:var(--f-sans);font-style:normal;font-weight:400;font-size:11px;fill:var(--muted)}
+.rp-tree .pulse{fill:none;stroke:var(--accent);stroke-width:1;opacity:0}
+.motion .rp-tree.ready .pulse{animation:rpPulse 2.6s ease-out infinite}
+@keyframes rpPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+.motion .rp-tree.ready .e.oath{animation:rpOath 3.4s ease-in-out infinite}
+@keyframes rpOath{50%{stroke:#e07a3a;filter:drop-shadow(0 0 2.5px rgba(224,138,60,.75))}}
+
+/* 聚焦：无关的淡下去 */
+.rp-tree .e,.rp-tree .ea,.rp-tree .nd{transition:opacity .35s}
+.rp-tree svg.focus :is(.e,.ea,.nd):not(.hl){opacity:.12}
+.rp-tree svg.focus .e.hl:not(.cut):not(.oath){stroke:var(--accent)}
+
+/* 入场：连线画出，人物浮现 */
+.motion .rp-tree .e.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) var(--dl,0s),opacity .35s}
+.motion .rp-tree:not(.in) :is(.e:not(.draw),.ea,.nd){opacity:0}
+.motion .rp-tree:not(.ready) :is(.e:not(.draw),.ea,.nd){transition:opacity .7s ease var(--dl,0s)}
+.rp-tree.in .e.draw{stroke-dashoffset:0}
+
+/* 人物小传 */
+.rp-card{min-height:5.6rem;margin-top:.3rem;padding:.7rem .2rem 0;border-top:1px dashed var(--line-2);font-size:.92rem}
+.rp-card-hint{font-family:var(--f-kai);color:var(--muted);text-align:center!important;margin:.8rem 0}
+.motion .rp-card-in{animation:softUp .35s ease both}
+.rp-card-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .8rem}
+.rp-card-hd b{font-family:var(--f-en);font-style:italic;font-size:1.12rem}
+.rp-card-hd span{font-family:var(--f-sans);font-size:.72rem;letter-spacing:.12em;color:var(--accent)}
+.rp-card-d{font-family:var(--f-sans);font-size:.72rem;color:var(--muted)}
+.rp-card p{margin:.35rem 0 .55rem}
+.rp-card-go{font-family:var(--f-sans);font-size:.74rem;color:var(--accent);background:none;border:1px solid var(--accent-soft);border-radius:999px;padding:.15rem .8rem;cursor:pointer;transition:background .2s}
+.rp-card-go:hover{background:var(--tint)}
+.rp-tree-tip{display:none}
+@media (max-width:640px){.rp-tree-tip{display:block;text-align:center;font-family:var(--f-sans);font-size:.64rem;letter-spacing:.3em;color:var(--muted);margin-top:.2rem}}
+
+/* 血统浓度条 */
+.rp-blood{display:block;width:7.5em;height:5px;margin-top:.4rem;border-radius:3px;overflow:hidden;background:var(--o,var(--line))}
+.rp-blood i{display:block;height:100%;width:calc(var(--v)*100%);background:#3b332d;transform-origin:left}
+.motion .rp-blood i{transform:scaleX(0);transition:transform 1.3s cubic-bezier(.3,.6,.2,1) var(--d,0s)}
+.rp-blood.in i{transform:none}
+
+/* 折叠框：收起中 · 墨渗 */
+details.fold.closing .fold-arrow{transform:none}
+details.fold.closing .fold-label::after{content:"展开"}
+.motion .fold-body.seep>*{animation:rpSeep .7s cubic-bezier(.3,.6,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes rpSeep{from{opacity:0;transform:translateY(4px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+
+
+/* ===== 二 · 剑世 ===== */
+.sk{margin:2.4rem 0}
+.sk-hd{text-align:center;margin-bottom:1.2rem}
+.sk-kick{font-family:var(--f-sans);font-size:.72rem;letter-spacing:.4em;color:var(--accent)}
+.sk-hd h2{margin:.3rem 0 .2rem}
+.sk-hd h2 em{font-family:var(--f-en);font-weight:600;margin-left:.4em;color:var(--muted)}
+.sk-span{font-family:var(--f-sans);font-size:.74rem;letter-spacing:.2em;color:var(--muted)}
+
+/* 题引 */
+.sk-epi{margin:1.8rem auto;max-width:34em;text-align:center}
+.sk-epi blockquote{margin:0;font-family:var(--f-en);font-style:italic;line-height:1.85}
+.sk-epi blockquote b{color:var(--accent);font-weight:600}
+.sk-epi .zh{font-family:var(--f-kai);margin:.6rem 0 0}
+.sk-epi figcaption{font-family:var(--f-sans);font-size:.72rem;color:var(--muted);margin-top:.7rem;letter-spacing:.05em}
+
+/* 概览 */
+.sk-ov{list-style:none;padding:0;margin:1rem 0 2.2rem;display:grid;gap:.8rem}
+.sk-ov li{border-left:2px solid var(--accent-soft);padding:.15rem 0 .15rem .9rem;transition:border-color .25s}
+.sk-ov li:hover{border-color:var(--accent)}
+.sk-ov a{color:inherit;text-decoration:none;font-weight:600;transition:color .2s}
+.sk-ov a:hover{color:var(--accent)}
+.sk-ov .yr{font-family:var(--f-sans);font-size:.72rem;color:var(--muted);margin-left:.5em}
+.sk-ov p{margin:.25rem 0 0}
+
+/* 时间轴 */
+.sk-ch{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:1px solid var(--line-2)}
+.sk-sec{position:relative;padding-bottom:1.8rem}
+.sk-sec::before{content:"";position:absolute;left:calc(-1.4rem - 5.5px);top:.5em;width:10px;height:10px;border-radius:50%;box-sizing:border-box;background:var(--paper);border:1.5px solid var(--accent);transition:background .5s .15s,box-shadow .5s .15s}
+.sk-sec.in::before,.sk:not(.sk-js) .sk-sec::before{background:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.sk-sec>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .7rem;margin:0 0 .6rem}
+.sk-n{font-family:var(--f-en);color:var(--accent)}
+.sk-yr{font-family:var(--f-sans);font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:.06em}
+.sk-sub{font-size:1rem;margin:1.4rem 0 .4rem}
+.sk-sub small{font-family:var(--f-sans);font-weight:400;font-size:.72rem;color:var(--muted);margin-left:.5em}
+.sk-k{font-family:var(--f-sans);font-weight:600;color:var(--accent);margin-right:.25em}
+.sk-uses{margin:.4rem 0 .8rem;padding-left:1.2em}
+.sk-uses li{margin:.2rem 0}
+
+/* 入场 */
+.motion .sk.sk-js .sk-sec>*{transition:opacity .7s ease,transform .7s ease}
+.motion .sk.sk-js .sk-sec>*:not(h3){transition-delay:.12s}
+.motion .sk.sk-js .sk-sec:not(.in)>*{opacity:0;transform:translateY(8px)}
+
+/* 涂黑 */
+.sk-x{background:var(--ink);color:var(--ink);border-radius:1px;letter-spacing:-.05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:help;transition:background .3s,color .3s;user-select:none}
+.sk-x:hover{background:#4a2a20;color:#4a2a20}
+
+/* 人物卡 */
+.sk-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.2rem 0}
+.sk-fig{border:1px solid var(--line-2);border-radius:6px;padding:.9rem 1rem;background:var(--tint)}
+.sk-fig .role{font-family:var(--f-sans);font-size:.66rem;letter-spacing:.22em;color:var(--accent)}
+.sk-fig .nm{font-family:var(--f-en);font-style:italic;font-weight:600;font-size:1.1rem;margin-top:.15rem}
+.sk-fig .sub{font-family:var(--f-sans);font-size:.72rem;color:var(--muted)}
+.sk-fig p{font-size:.92rem;margin:.55rem 0 0}
+.sk-bridge{font-family:var(--f-kai);color:var(--muted);text-align:center;margin:1.6rem 1rem}
+
+/* 家族折叠 */
+.sk-fold{border-top:1px solid var(--line-2)}
+.sk-fold:last-of-type{border-bottom:1px solid var(--line-2)}
+.sk-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.6rem;padding:.75rem .2rem}
+.sk-fold>summary::-webkit-details-marker{display:none}
+.sk-fold>summary:hover .sk-fold-t{color:var(--accent)}
+.sk-fold-t{font-family:var(--f-en);font-weight:600;transition:color .2s}
+.sk-fold-s{font-family:var(--f-sans);font-size:.72rem;color:var(--muted)}
+.sk-fold-a{margin-left:auto;align-self:center;width:.45em;height:.45em;border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:rotate(-45deg);transition:transform .3s}
+.sk-fold[open]:not(.closing) .sk-fold-a{transform:rotate(45deg)}
+.sk-fold>.fold-body{padding:.1rem .2rem 1rem}
+.sk-stage{font-family:var(--f-sans);font-size:.76rem;letter-spacing:.1em;color:var(--accent);margin:1rem 0 .2rem}
+.sk-fold .sk-stage:first-child{margin-top:.2rem}
+
+/* 遗言 */
+.sk-last{margin:1.8rem 0;text-align:center}
+.sk-words{font-family:var(--f-en);font-style:italic;font-size:1.28rem;margin:0}
+.sk-words .v{position:relative}
+.sk-words .v::after{content:"";position:absolute;left:0;right:0;bottom:-.12em;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .8s ease .4s}
+.sk-words .v2::after{transition-delay:1s}
+.sk-merge{display:block;margin-top:.5rem;font-family:var(--f-en);font-size:.8rem;letter-spacing:.5em;color:var(--accent);opacity:0;transition:opacity 1s ease 1.8s,letter-spacing 1.6s ease 1.8s}
+.sk-tr{font-family:var(--f-kai);color:var(--muted);margin:.5rem 0 0}
+.sk-last.in .v::after,html:not(.motion) .sk-words .v::after,.sk:not(.sk-js) .sk-words .v::after{transform:none}
+.sk-last.in .sk-merge,html:not(.motion) .sk-merge,.sk:not(.sk-js) .sk-merge{opacity:1;letter-spacing:.14em}
+.sk-note{margin:1.2rem 0;padding:.6rem .9rem;border-left:2px solid var(--accent-soft);background:var(--tint);font-size:.92rem}
+.sk-epi p,.sk-last p{text-align:center}
+
+</style>
+</head>
+<body data-theme="ash">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ab-rough" x="-4%" y="-25%" width="108%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/>
+  </filter>
+  <filter id="ab-stamp" x="-10%" y="-15%" width="120%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.1" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="s"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="w"/>
+    <feDisplacementMap in="s" in2="w" scale="2.2"/>
+  </filter>
+</svg>
+
+<!-- ================= 扉页 ================= -->
+<div id="splash" role="dialog" aria-label="卷三 · 编年 · 扉页">
+  <div class="sp-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sp-frame">
+    <div class="sp-runes" id="sp-runes" aria-label="Árbók">
+      <span data-n="Ansuz" data-m="神言 · 言灵">ᚨ</span>
+      <span data-n="Raidō" data-m="行旅 · 征途">ᚱ</span>
+      <span data-n="Berkanan" data-m="桦木 · 新生与隐匿">ᛒ</span>
+      <span data-n="Ōþila" data-m="祖业 · 世袭之地">ᛟ</span>
+      <span data-n="Kaunan" data-m="火炬 · 灼疮">ᚲ</span>
+      <div class="sp-rune-tip" id="sp-rune-tip" aria-live="polite"></div>
+    </div>
+    <div class="sp-mid">
+      <div class="sp-head">
+        <svg class="sp-ring" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><filter id="sp-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <g class="spin">
+            <circle class="c-outer" cx="200" cy="200" r="190" pathLength="1"/>
+            <circle class="c-dash" cx="200" cy="200" r="182"/>
+            <g id="sp-ring-runes"></g>
+            <circle class="c-inner" cx="200" cy="200" r="150" pathLength="1"/>
+          </g>
+        </svg>
+        <div class="sp-orn" aria-hidden="true"><i></i><span>◆</span><i></i></div>
+        <div class="sp-vol">卷 三</div>
+        <div class="sp-title">编年</div>
+        <div class="sp-en">Árbók</div>
+        <div class="sp-sub">（时间线）</div>
+        <div class="sp-orn" aria-hidden="true"><i></i><span>◆</span><i></i></div>
+      </div>
+      <figure class="sp-epi">
+        <p class="sp-epi-on" lang="non">Þagalt ok hugalt skyldi þjóðans barn ok vígdjarft vera.</p>
+        <p class="sp-epi-zh">王的孩子应当沉默、深思，<br>且敢于战斗。</p>
+        <figcaption class="sp-epi-src">— <cite>Hávamál</cite> · 15</figcaption>
+      </figure>
+      <ol class="sp-toc"><li><b>一</b>旧梦</li><li><b>二</b>剑世</li><li><b>三</b>幽期</li><li><b>四</b>隐世</li></ol>
+    </div>
+    <div class="sp-foot">
+      <div class="sp-bar"><i id="sp-bar"></i></div>
+      <button type="button" id="sp-enter" disabled>展卷中</button>
+      <div class="sp-hint" id="sp-hint"></div>
+    </div>
+  </div>
+</div>
+
+<canvas id="ab-ash" aria-hidden="true"></canvas>
+
+<!-- ================= 导航 ================= -->
+<nav class="topnav">
+  <div class="nav-row">
+    <a class="brand" href="index.html">诸境志</a>
+    <div class="vol-tabs">
+      <a class="vol-tab" href="index.html#vol-1">卷一<span class="vt-long"> · 极渊帝国</span></a>
+      <a class="vol-tab" href="index.html#vol-2">卷二<span class="vt-long"> · 恶魔诸邦</span></a>
+      <a class="vol-tab" href="index.html#vol-3">附卷<span class="vt-long"> · 西南海域</span></a>
+      <span class="vol-tab active">卷三<span class="vt-long"> · 编年</span></span>
+    </div>
+  </div>
+  <div id="subnav"></div>
+  <div class="read-ribbon" id="read-ribbon" aria-hidden="true"></div>
+</nav>
+
+<main>
+<section class="volume" id="vol-4">
+<div class="sheet">
+  <header class="vol-head">
+    <div class="vol-no">卷 三</div>
+    <div class="vol-title">编年</div>
+    <div class="vol-en">Árbók</div>
+    <div class="vol-sub">（时间线）</div>
+    <div class="vol-glyph">ᛃ ᛃ ᛃ ᛃ ᛃ</div>
+    <p class="vol-lead">自龙庭元年，至今</p>
+  </header>
+
+  <div class="note">
+    <p><b>纪年。</b>本卷以龙庭纪为准，标「约」的只能确定大概年份；「距今」以龙庭纪 7642 年计。</p>
+    <p><b>评述。</b>史家意见不一之处，以小字或评述列出，不作定论。</p>
+    <p><b>涉密。</b>凡涉及龙庭档案机密的内容，按档案原样涂黑。</p>
+    <p><b>收录。</b>凡涉 Khaën 之事，记之较详，余者仅取其与大局相关者。</p>
+  </div>
+
+
+
+
+<section class="rp">
+  <div class="part-mark" id="ab-royal" data-short="王族">序 · 王族</div>
+  <p class="rp-lead">Valdris 王族 · 先代一脉</p>
+
+  <!-- ===== 先代大统领 ===== -->
+  <div class="rp-group">先 代 大 统 领</div>
+  <details class="fold">
+    <summary class="fold-sum"><span class="fold-main"><span class="fold-no">黑龙 · Valdris 纯血</span><span class="fold-title">Ysveraun Valdris<span class="rp-tag">先代大统领</span></span></span><span class="fold-toggle"><span class="fold-label"></span><i class="fold-arrow">›</i></span></summary>
+    <div class="fold-body">
+      <p>Ysveraun 是 Valdris 王族数代以来武力最强的古龙，燥火也是历代最烈。这股燥火一生都没有平息，长年积在血脉里，和权欲、妒意、龙族的掠夺天性搅在一起，让他越来越暴戾偏执。</p>
+      <p>他的父亲 Fróðvald Valdris 是一位守成的君主，一生最怕的就是燥火失控的王。他认定这个儿子一旦坐上王座，迟早会把帝国烧成灰烬。所以 Ysveraun 虽然武力无人能及，父亲还是没有立他为储，而是和龙庭一起，从嫡系旁支选了自己胞弟的儿子 Óleif Valdris 做储君。这位堂兄性情沉稳。父亲还把长女 Ysmeira 许配给了他。这样一来，王座虽然落到旁支，王后之位和将来的王嗣仍出自自己这一脉。在 Ysveraun 看来，这等于父亲把本该属于他的王座和他的姐姐，一起交给了外人。宫中还流传着一段他和 Ysmeira 年少时的旧约。所以后世史家大多认为，他后来篡位，动机远不只是权欲。</p>
+      <p>他晚年独重纯粹真血，越过两个长子，把王位传给幼子 Khaën。这件事也常被拿来和父亲当年的决定对照，有两种读法：一种认为这是对父亲的报复，另一种认为这是父亲那个决定的翻版：父亲因为燥火不要他，他就只要一个血统最纯的继承人。</p>
+      <p>Ysveraun 是 Valdris 王族史上争议最大的大统领之一。他在位时，龙庭对他的私德和得位经过一直不敢公开议论。现存的评价大多形成于他死后，立场不同的人，评价差别很大。</p>
+    </div>
+  </details>
+
+  <!-- ===== 联姻 ===== -->
+  <details class="fold">
+    <summary class="fold-sum"><span class="fold-main"><span class="fold-no">6762 · 6823</span><span class="fold-title">联姻的算计</span></span><span class="fold-toggle"><span class="fold-label"></span><i class="fold-arrow">›</i></span></summary>
+    <div class="fold-body">
+      <p>按龙族世家的传统，嫡子、嫡女嫁娶王族，一般不被看作血统交换，而是押在外戚之位上的一笔投资：所生的子嗣一旦继位，氏族也就随之进入权力中心。世家有「嫡系守血」的惯例，这类婚事因此很少落到储君头上。</p>
+      <p>Ysveraun Valdris 先后于龙庭纪 6762 年和 6823 年缔结两份伴侣契，对象都是大世家的纯血嫡女。当时他还不是储君，直到 7010 年才以弑储篡位的方式登上王座。后世史家常把这两门婚事当作旁证，说明王族当时并没有把他列为继承人选。</p>
+
+      <span class="ab-h">原配 · Hjördís Drakmor（霜龙，Drakmor 纯血）</span>
+      <p>Drakmor 氏是北方军功世家，世代镇守永冻高原与极北冰原。霜龙体魄强悍、耐寒，擅长结阵死守，是帝国北疆的中坚。Valdris 王族血脉里藏着燥火，而霜龙天性偏寒。龙庭纪 6762 年，Ysveraun 娶 Drakmor 氏霜龙之女 Hjördís Drakmor。</p>
+      <p>Drakmor 氏是最先押注 Ysveraun 的世家，许给他的是嫡女 Hjördís。一般认为，该氏看重的是 Ysveraun 身为数代以来最强古龙的武力，以及他的子嗣继承龙威的前景。Valdris 王位按龙威与实力继承，半血王子并不因血统失去争位资格。所以在 Drakmor 氏的盘算中，Hjördís 所生的两个儿子 Vhorsk 与 Morvane 都是将来争夺王位的有力人选。龙庭中另有一种说法，称这门婚事意在「借霜龙的寒血压住燥火」，正式记载中没有这一说。</p>
+      <p>这笔投资没有等到兑现的那一天。6823 年，Ysveraun 撕毁与 Hjördís 的伴侣契，改娶 Aurveth 氏之女。这时离他篡位还有将近两百年。Hjördís 被弃之后又活了五十一年，于 6874 年神核枯竭而死。</p>
+
+      <span class="ab-h">继配 · Orlaith Aurveth（金龙，Aurveth 纯血）</span>
+      <p>Aurveth 氏世袭南境矿区。金龙天性恋矿聚宝，能敏锐感知地底矿脉，这也是该家族牢牢把持南境矿业的立身之本。</p>
+      <p>龙庭纪 6823 年，Aurveth 氏把嫡女 Orlaith 嫁给了 Ysveraun。多数史家认为，此举主要是为了制衡 Drakmor 氏：如果任由 Drakmor 的外孙独占王位近侧，Aurveth 氏就会被排除在下一代的权力格局之外。龙庭中也有传言，说 Ysveraun 求娶 Orlaith 是看中了 Aurveth 氏独有的寻矿天赋与矿区产出。不过据后来披露的情况，Ysveraun 从一开始就没打算和 Orlaith 留下子嗣，而 Aurveth 氏对此毫不知情。</p>
+      <p>7010 年 Ysveraun 篡位后，Aurveth 氏的外戚之位并没有随之兑现。7012 年，他撕毁第二份伴侣契，次年强娶长姐 Ysmeira 并立为王后。Orlaith 于 7055 年神核枯竭而死。</p>
+    </div>
+  </details>
+
+  <!-- ===== 先代王后 ===== -->
+  <div class="rp-group">先 代 王 后</div>
+  <details class="fold">
+    <summary class="fold-sum"><span class="fold-main"><span class="fold-no">黑龙 · Valdris 纯血</span><span class="fold-title">Ysmeira Valdris<span class="rp-tag">先代王后</span></span></span><span class="fold-toggle"><span class="fold-label"></span><i class="fold-arrow">›</i></span></summary>
+    <div class="fold-body">
+      <dl class="kv">
+        <dt>身份</dt><dd>先代大统领 Ysveraun 的长姐，后为其王后；Khaën 的生母</dd>
+        <dt>7010</dt><dd>婚约所定的储君被 Ysveraun 虐杀</dd>
+        <dt>7013</dt><dd>被强娶，立为王后</dd>
+        <dt>7528 冬</dt><dd>自刎</dd>
+      </dl>
+      <p>她黑发及腰，平时盘成高髻，戴着王冠。她的眼睛是 Valdris 一族少见的碧青色，但颜色发灰、发沉，像结了冰的湖面。她肤色苍白，仪态端庄得挑不出毛病。据传她的龙形是一头修长的黑龙，体型比 Ysveraun 小，鳞片在光下泛出深青色的暗光，翼膜边缘薄得几乎透明。她被称为王族中最美的龙，可亲眼见过她龙形的人寥寥无几。</p>
+      <p>后世史家普遍认为，Ysmeira 对 Ysveraun 并非全无情意。Ysveraun 早年因燥火暴烈被龙庭疏远，只有这位长姐一直照拂他、纵容他，两人之间渐渐有了一种近乎终身相守的默契。宫闱秘闻里还流传着一件事：她曾以言灵向胞弟立誓，「绝不先你一步离去」。这道誓言说的是寿命，和婚嫁无关。Ysveraun 当年有没有以言灵应誓、让它成为同族之约，正史没有记载。多数史家相信他应了，而且应得极其郑重。</p>
+      <p>然而 Ysmeira 的处境本身就是矛盾的。她对胞弟确有深切的眷恋，却也恪守王族礼法和血统职责，最后还是顺从父命，接受了和储君的婚约。按言灵的规矩，这不算违誓，因为她只许诺过不先他而死，从没许诺过不嫁别人。誓约仍在，锁在神核里的本源不会骗他，这一点 Ysveraun 比谁都清楚。可龙族重誓，他又生性偏执，还是认定自己被背弃了。此后他两度娶外族女子，始终放不下她。7010 年先王去世，婚礼近在眼前，他终于彻底失控。</p>
+      <p>篡位之后，Ysmeira 没有以死相抗，而是在痛苦和负罪里熬过了五百余年。史家大多认为，一半是因为她自己也理不清的爱恨，另一半是因为那道誓约。言灵虽不能剥夺立誓者赴死的意志，但先一步离世在法理上即构成背约：违誓的直接反噬由她独自承受，契约崩塌掀起的震荡余波，却会顺着神核牵连守约的另一方。为了不让这股余波伤及胞弟，她便硬生生留了下来。</p>
+      <p>直至 7528 年冬，油尽灯枯的她终究自刎。违誓的反噬尽数落在她自己身上，随之倾泻的余波，也无可挽回地落向了 Ysveraun。此后四年，余波一点点蚀空了 Ysveraun 的本源。在许多人看来，她这一死不只是破誓，也是她一生中唯一一次没有护着他。</p>
+      <div class="ab-comment"><p>后世记载大多认为，Ysmeira 并非生性冷漠。龙庭的非议、强加给她的前妻命债，再加上那份理不清的感情，年复一年消磨了她感受爱、给出爱的能力。时人评价她「不恨任何人，也爱不了任何人」，对亲生儿子 Khaën 也是如此。</p></div>
+    </div>
+  </details>
+
+  <!-- ===== 王族子嗣 ===== -->
+  <div class="rp-group">王 族 子 嗣</div>
+  <p>先代大统领 Ysveraun Valdris 共有三个儿子。长子 Vhorsk 和次子 Morvane 是原配 Hjördís Drakmor 所生，幼子 Khaën 是王后 Ysmeira Valdris 所生。继配 Orlaith Aurveth 没有子嗣。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>子嗣</th><th>龙种</th><th>血统</th><th>生母</th></tr></thead>
+    <tbody>
+      <tr><td>Vhorsk Drakmor</td><td>黑龙</td><td>Valdris 半血、Drakmor 半血</td><td>Hjördís Drakmor</td></tr>
+      <tr><td>Morvane Drakmor</td><td>霜龙</td><td>Valdris 半血、Drakmor 半血</td><td>Hjördís Drakmor</td></tr>
+      <tr><td>Khaën Valdris</td><td>黑龙</td><td>Valdris 纯血</td><td>Ysmeira Valdris</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><b>继位。</b>按龙庭惯例，Valdris 王位依龙威与实力继承，血统浓度只算加分，不是硬门槛，半血王子同样有资格争位。但 Ysveraun 本人独重纯粹真血，早就有传位给幼子的意思。所以三子之争表面上是争实力，实际上围绕的是血统。</p></div>
+  <p class="ab-note-s">Vhorsk 和 Morvane 出生时都姓 Valdris。断契之乱（龙庭纪 7530—7531 年）中，二人起兵反抗父亲，才公开弃去王姓，改随母姓 Drakmor，表示和先代大统领彻底决裂。</p>
+
+  <details class="fold">
+    <summary class="fold-sum"><span class="fold-main"><span class="fold-no">黑龙 · Valdris 半血 · 卒于 7531 夏，763 岁</span><span class="fold-title">Vhorsk Drakmor<span class="rp-tag">长兄</span></span></span><span class="fold-toggle"><span class="fold-label"></span><i class="fold-arrow">›</i></span></summary>
+    <div class="fold-body">
+      <p>原名 Vhorsk Valdris。他继承了父亲的黑龙血相，以正统继承人自居，骄傲强悍，对名分有很深的执念。他很少亲自出手，却一直默许次弟对 Khaën 下手。</p>
+      <p>一般认为，Vhorsk 真正恨的是父亲。他虽然是长子，又是黑龙，却是 Ysveraun 还是非继承人王子时政治联姻的产物，只有一半 Valdris 血统。等到 Ysveraun 篡位成功，又和长姐生下血统几乎无瑕的 Khaën，Vhorsk 在父亲眼里就成了旧时代留下的半血之子。史家多认为，他对名分的执念，正是因为父亲从来没有正眼看过他。</p>
+      <p>7531 年夏，Vhorsk 被父亲以言灵逼得自毁神核而死，终年 763 岁。</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary class="fold-sum"><span class="fold-main"><span class="fold-no">霜龙 · Valdris 半血 · 卒于 7530 冬，750 岁</span><span class="fold-title">Morvane Drakmor<span class="rp-tag">次兄</span></span></span><span class="fold-toggle"><span class="fold-label"></span><i class="fold-arrow">›</i></span></summary>
+    <div class="fold-body">
+      <p>原名 Morvane Valdris。他随母亲是霜龙，却以暴躁著称。有记载认为，这是因为 Valdris 燥火和 Drakmor 寒血在他体内长期相冲。他的血相不像父亲，从小就不在 Ysveraun 考虑之列。</p>
+      <p>Hjördís 被弃之后的五十余年里，Morvane 一直守在母亲身边，眼看她神核一天天枯竭，所以三兄弟中他的恨意最直接。Khaën 幼年受的欺凌大多出自他手。Khaën 成年后，欺凌变成了屡次暗杀。长兄 Vhorsk 始终默许。</p>
+      <p>兄弟二人起兵时一度联手，但 Vhorsk 想要的是父亲的承认，Morvane 想要的是父亲的死。局势僵持之后，两人很快反目。7530 年冬（次年春才发丧），Morvane 死在长兄手里，终年 750 岁。</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary class="fold-sum"><span class="fold-main"><span class="fold-no">黑龙 · Valdris 纯血</span><span class="fold-title">Khaën Valdris<span class="rp-tag">幼子</span></span></span><span class="fold-toggle"><span class="fold-label"></span><i class="fold-arrow">›</i></span></summary>
+    <div class="fold-body">
+      <p>Khaën 是 Ysveraun 和王后 Ysmeira 的儿子，排行最小。他的父母是同父同母的亲姐弟，又都是 Valdris 嫡系，所以 Valdris 血统在他身上几乎没有杂质。他的龙威、体魄和对言灵的天生感应，都远在两位兄长之上。正因为这份纯血，再加上他对母亲结局的憎恨，他一出生就成了两位兄长的眼中钉。约 7139 年，Khaën 成年，出镇南境。</p>
+
+      <span class="ab-h">南境驻防 · 约 7139—7528</span>
+      <p>南境驻防，指 Khaën Valdris 成年不久后，于龙庭纪约 7139—7528 年间受命驻守极渊帝国南部边疆大营的近四百年。南部边疆大营扼守南境矿区与地热带，西南方向隔海就是魔族主大陆，是帝国最凶险的防区。</p>
+
+      <span class="ab-h">驻防背景与父子关系</span>
+      <p>先代大统领对 Khaën 虽无温情，却看重他的天赋与狠劲，所以在他成年不久后就把他派往南部边疆大营。</p>
+      <p>以先代大统领的性格，绝无可能和平交权。他的耳目遍布帝国，南境的动静都在他掌握之中，但他对 Khaën 在南境的举动选择了默许。后世普遍认为，在先代大统领眼中，王位从来不是赏赐所得，而是凭实力抢来的。他自己就是杀上王座的，如果 Khaën 连推翻他的本事都没有，就不配继承 Valdris 的血脉。父子二人由此维持了数百年的危险默契。</p>
+
+      <span class="ab-h">南境经营</span>
+      <p>在父亲的注视下，Khaën 在南境一步步建起了独立的军政网络。他先彻底清洗了南境边军，将领大多换成他从底层一手提拔的死士。这些人只认 Khaën，不认龙庭。他又暗中截留南境矿区一大半的产出，军械库的储备远远超过正常守边的需要。</p>
+      <p>截留矿产离不开 Aurveth 氏。南境矿区世代归 Aurveth 氏所有，族女 Orlaith 被弃后枯竭而死，又没有留下子嗣，Aurveth 氏在王庭已经没有血脉可依，于是暗中和 Khaën 结盟。另一边，Drakmor 氏仍然支持长兄 Vhorsk 继位。</p>
+
+      <span class="ab-h">进军路线</span>
+      <p>按军事常理，任何攻打王都的大军都要走永冻高原。那里是通往王都的正门，也是王军经营最久的防线，当时还有支持长兄的 Drakmor 氏重兵驻守。Khaën 没有走这条路，而是看中了西侧走廊：从灰潮自由港出发，经海布拉希尔群岛、赫斯珀洛斯王国、古誓圣殿国和凛南公国，直达凛风山口。这样可以绕开永冻高原，从侧翼直逼王都。</p>
+      <div class="ab-comment"><p>先代王后在世时，Khaën 始终没有起兵。一般认为，他在等一个名正言顺的理由。</p></div>
+    </div>
+  </details>
+</section>
+
+  <div class="tl" id="ab-tl"></div>
+
+  <p class="vol-end">卷 三 · 至今</p>
+</div>
+</section>
+</main>
+
+<button id="totop" aria-label="回到顶部">↑</button>
+<!-- =====================================================
+     时间线数据：以后补事件、改文字，只改这里
+     t: era 分卷 / gap 跳跃 / row 条目 / page 单页 / block 自由块
+     row 字段：y 年份  s 季节  k Khaën 年龄  track south|north|clan
+               title 标题  body 正文  side 页边（7532 春才显出）
+     标记：[[8]] 涂黑 8 格  [[8g]] 先闪一下字形再涂  [[4n]] 最慢的渗墨
+           [[law:pact|伴侣契]] 可点开的法则注释
+     ===================================================== -->
+<script>
+window.ARBOK_LAWS={
+  pact:{t:'伴侣契',h:`<p>龙族实行一夫一妻制，结为伴侣时双方立下终身伴侣契。如果一方单方面撕毁契约，被弃的一方会受反噬，神核逐渐枯竭，直至死亡。<a class="ab-ref" href="index.html#v1-drekar">↗ 卷一 · 龙族</a></p>`},
+  breed:{t:'龙种与血统',h:`<p>龙族的遗传分为龙种和血统两层，两者互不影响。子嗣只继承父母一方的龙种；血统按浓度计算，父母都出自同一血统，子嗣最纯，只有一方出自该血统，子嗣减半。龙威、燥火这类王族特质的强弱，一般取决于血统浓度，和龙种无关。<a class="ab-ref" href="index.html#v1-drekar">↗ 卷一 · 龙族</a></p>`},
+  fire:{t:'燥火',h:`<p>纯血龙族共有的神核过热状态。古律概括为 <i lang="non">Sá er mælir, skal gjalda.</i>：言出者偿。言灵用得越频繁、立下的龙印越多，燥火越烈。<a class="ab-ref" href="index.html#v1-drekar">↗ 卷一 · 燥火</a></p>`}
+};
+
+window.ARBOK_LIVES={
+  marks:[{y:7010,t:'7010 篡位'},{y:7528,t:'7528 王后自刎'}],
+  people:[
+    {n:'Óleif Valdris',c:'#3b332d',y0:6490,y1:7010,d:'约 6490 — 7010 · 被虐杀'},
+    {n:'Ysmeira Valdris',c:'#3b332d',y0:6510,y1:7528,d:'约 6510 — 7528 · 自刎',p:[{a:7013,b:7528}]},
+    {n:'Ysveraun Valdris',c:'#3b332d',y0:6530,y1:7532,d:'约 6530 — 7532 · 为 Khaën 所弑',p:[{a:6762,b:6823,x:1},{a:6823,b:7012,x:1},{a:7013,b:7528}]},
+    {n:'Hjördís Drakmor',c:'#8e9196',y0:6560,y1:6874,f:6823,d:'约 6560 — 6874 · 被弃后五十一年',p:[{a:6762,b:6823,x:1}]},
+    {n:'Orlaith Aurveth',c:'#a8915f',y0:6610,y1:7055,f:7012,d:'约 6610 — 7055 · 被弃后四十三年',p:[{a:6823,b:7012,x:1}]},
+    {n:'Vhorsk',c:'#3b332d',y0:6768,y1:7531,d:'6768 — 7531 · 自毁神核'},
+    {n:'Morvane',c:'#8e9196',y0:6780,y1:7530,d:'6780 — 7530 · 死于长兄之手'},
+    {n:'Khaën Valdris',c:'#7a3b2c',y0:7039,y1:7642,live:1,d:'7039 — · 在世'}
+  ]
+};
+
+window.ARBOK=[
+/* ———————— 卷首 · 深时 ———————— */
+{t:'era',id:'ab-deep',no:'卷首',title:'深时',range:'元年 — 7013'},
+{t:'row',y:'元年',ago:'约 7640',title:'Valdris 始祖建立龙庭'},
+{t:'gap',text:'此间五千八百余年'},
+{t:'row',id:'ab-5894',y:'约 5894',title:'某代王位清洗',
+ body:`族谱于此代只写一句：一位公主「殁于清洗」。`,
+ side:`<p class="ab-s">赫斯珀洛斯藏书阁里有一卷无署名手札，题《Morrah Ithkael》，或出自一位假称毁去神核、向南流亡的龙族公主之手。</p>`},
+{t:'gap',text:'此间八百余年'},
+{t:'row',y:'6762',title:'第一份伴侣契',
+ body:`Ysveraun 娶 Drakmor 氏嫡女、霜龙 Hjördís，立下[[law:pact|伴侣契]]。Drakmor 氏是最先押注他的世家，看重的是这位数代以来最强古龙的武力，以及他的子嗣继承龙威的前景。龙庭另有一说，称这门婚事意在「借霜龙的寒血压住[[law:fire|燥火]]」，正式记载中没有这一说。<p class="ab-note-s">当时他还不是储君。后世史家常以这门婚事为旁证，说明王族并没有把他列为继承人选。</p>`},
+{t:'row',y:'6768',title:'长子 Vhorsk 生',body:`继承了父亲的黑龙血相。[[law:breed|血统]]上是 Valdris 半血、Drakmor 半血。`},
+{t:'row',y:'6780',title:'次子 Morvane 生',body:`随母亲为霜龙，血统与长兄相同。血相不像父亲，从小就不在 Ysveraun 考虑之列。`},
+{t:'row',y:'6823',title:'撕毁第一份伴侣契',
+ body:`Ysveraun 撕毁与 Hjördís 的伴侣契，改娶 Aurveth 氏嫡女、金龙 Orlaith。多数史家认为，Aurveth 氏此举意在制衡 Drakmor 氏。据后来披露的情况，Ysveraun 从一开始就没打算和 Orlaith 留下子嗣，Aurveth 氏对此毫不知情。<p class="ab-note-s">这时离他篡位还有将近两百年。</p>`},
+{t:'row',y:'6874',title:'Hjördís 神核枯竭而死',
+ body:`被弃之后又活了五十一年。这五十余年里，Morvane 一直守在母亲身边。她的胞弟 Haldor 在葬礼上一言不发，此后再也没有在公开场合提起过她。`},
+{t:'row',y:'7010',title:'弑储篡位',
+ body:`先王 Fróðvald 去世，储君 Óleif 与长女 Ysmeira 的婚礼近在眼前。Ysveraun 虐杀储君，登上王座。<p class="ab-note-s">先王一生最怕燥火失控的王，所以没有立这个武力无人能及的儿子为储，而是和龙庭一起，从嫡系旁支选了胞弟之子 Óleif，又把长女许配给他。</p>`},
+{t:'row',y:'7012',title:'撕毁第二份伴侣契',body:`Aurveth 氏的外戚之位没有随篡位兑现。`},
+{t:'row',y:'7013',title:'强娶长姐，立为王后',
+ body:`Ysmeira 是 Ysveraun 的长姐。宫闱秘闻里流传，她曾以言灵向胞弟立誓：「绝不先你一步离去。」这道誓言说的是寿命，和婚嫁无关。多数史家相信 Ysveraun 应了，而且应得极其郑重。<p class="ab-note-s">篡位之后，她没有以死相抗，在痛苦与负罪里熬过了五百余年。</p>`},
+{t:'block',wide:true,html:`<div class="ab-fig-cap"><b>附图 · Ysveraun 一系生卒</b><span>横条为寿命，横条上方的细线为伴侣契；契约撕毁处标 ✕，被弃一方的寿命自此渐淡。</span></div><div id="ab-life" class="lf"></div>`},
+
+/* ———————— 一 · 旧梦 ———————— */
+{t:'era',id:'ab-dream',no:'一',title:'旧梦',range:'7039 — 7528'},
+{t:'row',y:'7039',title:'Khaën 生',
+ body:`三子，生母为王后 Ysmeira。父母是同父同母的亲姐弟，又都是 Valdris 嫡系，Valdris 血统在他身上几乎没有杂质。龙威、体魄和对言灵的天生感应，都远在两位兄长之上。他一出生就成了两位兄长的眼中钉。幼年所受的欺凌大多出自 Morvane 之手，长兄始终默许。`},
+{t:'row',y:'7055',k:16,title:'Orlaith 神核枯竭而死',
+ body:`身后没有子嗣，Aurveth 氏在王庭已经没有血脉可依。该氏看准先代大统领独重纯粹真血、早有传位幼子之意，从这一年起暗中向年仅十六岁的 Khaën 递出善意，安插眼线。<p class="ab-note-s">取代 Orlaith 成为王后的，正是 Khaën 的生母。Aurveth 氏并没有原谅这一脉，只是需要借他的刀。</p>`},
+{t:'row',y:'约 7139',k:'约 100',title:'出镇南境',
+ body:`Khaën 成年，受命驻守南部边疆大营，前后近四百年。他清洗边军，换上从底层一手提拔的死士；又与 Aurveth 氏正式结盟，暗中截留南境矿区一大半的产出，军械库的储备远超守边所需。成年以后，兄长的欺凌变成了屡次暗杀。<p class="ab-note-s">先代大统领的耳目遍布帝国，对南境的动静选择了默许。在他看来，王位从来不是赏赐所得；若 Khaën 连推翻他的本事都没有，便不配继承 Valdris 的血脉。</p>`},
+ {t:'row',y:'7517',s:'夏末',k:478,cls:'ab-quiet',
+side:`<p class="ab-s"><span class="ab-stag">长庚古历 MDCCCXVII 芒 VII 年</span>Hesperoth 幼子 Grenat 生，少时在藏书阁把那卷手札读了很多年。<a class="ab-echo-link" href="#ab-5894">↺ 约 5894</a></p>
+<p class="ab-s"><span class="ab-stag">内廷</span>国王对王后所生的嫡长子关注最多，很少过问幼子。现存宫廷记录里，他多半只在宴会上出现，由国王召出来见宾客。母亲在内廷处境不利，始终想通过婚约把他送出内廷。</p>
+<p class="ab-s"><span class="ab-stag">宫廷教育</span>礼法、舞蹈、只在王族内部传习的古魔原生语，以及与诸邦往来必备的恶魔通用语。</p>
+<p class="ab-s"><span class="ab-stag">兄长</span>诸位兄长中，只有一位对他较为亲近，名字没有记载。这位兄长在宫中自身难保，照顾他也夹着私心。打雷时的拥抱，分着吃的几块点心。</p>
+<p class="ab-s"><span class="ab-stag">藏书阁</span>藏书阁深处有一卷无署名手札，封皮以古龙文题《Morrah Ithkael》，内页有人以恶魔通用语译作《渊雾拾遗》。他起初当作北方荒原的志怪故事来读，读了很多年，记住了古龙文全部的字形和基础语法。当时只认得字，并不真正懂这门语言。<a class="ab-echo-link" href="#ab-5894">↺ 约 5894</a></p>`},
+
+/* ———————— 剑世 · 序 ———————— */
+{t:'page',id:'ab-prologue',chip:'剑世 · 序',html:`<div class="ab-page-no">剑世 · 序</div><div class="ab-page-when">龙庭纪 7528 年冬 · 距今 114 · Khaën 489 岁</div><h3 class="ab-page-title">深宫自刎</h3>
+<p>王后终究受不住长年的精神撕裂，用一柄龙骨短匕自刎。</p>
+<p>关于这柄短匕的由来，流传着两种说法。一说她在 Khaën 之后还曾有过一子，夭折后遗骨被磨成了短匕。另一说是 Ysveraun 亲手从自己身上取下一截骨头，磨成短匕交给她，意思是：</p>
+<p class="ab-words"><span lang="non">Líf mitt er í hendi þér.</span>我的命在你手里。</p>
+<p>先一步离世，在法理上即构成背约。违誓的反噬由她独自承受，契约崩塌的余波却顺着神核，落向了 Ysveraun。此后四年，余波一点点蚀空了他的本源。在许多人看来，这是她一生中唯一一次没有护着他。</p>
+<p class="ab-note-s">时人评价她「不恨任何人，也爱不了任何人」，对亲生儿子也是如此。</p>`},
+
+/* ———————— 二 · 剑世 ———————— */
+{t:'era',id:'ab-sword',no:'二',title:'剑世',range:'7529 — 7532'},
+{t:'block',wide:true,html:`<section class="sk" id="skalmold">
+
+  <p>剑世（Skálmöld，龙庭纪 7529 — 7532 年）是先代大统领晚年三子争位引发的内战和 Khaën Valdris 北征，包括南境的黑龙北征、北境的兄长之乱，以及终结战争的王都之战。战争的结果是先代大统领 Ysveraun Valdris 身死，南境统帅 Khaën Valdris 继位。</p>
+
+<figure class="sk-epi vs" id="sk-volu">
+    <figcaption>典故出自《女占卜者的预言》（Völuspá）第 45 节，讲的是诸神黄昏前人间的样子。</figcaption>
+  </figure>
+
+  <h3>概览</h3>
+  <ul class="sk-ov">
+    <li><a href="#sk-2">黑龙北征</a><span class="yr">7529 — 7532 年夏末</span>
+      <p>又称瓦尔德里斯北征。Khaën Valdris 在王储时期以“讨伐弑后之君”为名，从南境起兵，沿西侧走廊一路北上。极渊官方史书称之为讨逆之征（Hefndarferð，古义为“复仇之行”），恶魔诸邦称之为灰潮之变。赫斯珀洛斯遗民则把王国覆灭的那一段称为昏星之殁。</p></li>
+    <li><a href="#sk-5">断契之乱</a><span class="yr">7530 — 7531 年</span>
+      <p>Eiðrof，古义为“背誓、毁约”，官方史书称兄长之乱。这是先代大统领的长子 Vhorsk 和次子 Morvane 在王都以北发动的兵变。</p></li>
+    <li><a href="#sk-drakmor-turn">Drakmor 倒戈</a><span class="yr">7531 — 7532 年</span>
+      <p>史家也称之为 Drakmor 献图。这次倒戈没有发生任何交战，Drakmor 家史中，这几年只记了一句“家主闭门不出”。</p></li>
+    <li><a href="#sk-8">王都之战</a><span class="yr">7532 年秋冬</span>
+      <p>王都陷落，先代大统领 Ysveraun Valdris 身死，剑世到此结束。Khaën Valdris 随后继任极渊大统领。</p></li>
+  </ul>
+
+  <ol class="sk-ch">
+
+    <!-- 1 -->
+    <li class="sk-sec" id="sk-1">
+      <h3><span class="sk-n">1</span>深宫自刎<span class="sk-yr">龙庭纪 7528 年冬 · Khaën 约 489 岁</span></h3>
+      <p>Khaën 的母亲终究受不住长年的精神撕裂，用龙骨短匕自刎。</p>
+      <p>关于这柄短匕的由来，流传着两种说法：一说 Khaën 之后她还曾有过一子，夭折后遗骨被磨成了短匕；另一说则是 Ysveraun 亲手从自己身上取下一截骨头磨制而成，交予伴侣，意为“我的命在你手里”（<i lang="non">Líf mitt er í hendi þér</i>）。刺进王后身体的是王的骨头：Khaën 随后打出“讨伐弑后之君”的旗号，既是政治宣传，也是真切的指控：他杀了她。</p>
+    </li>
+
+    <!-- 2 -->
+    <li class="sk-sec" id="sk-2">
+      <h3><span class="sk-n">2</span>南境起兵，先取灰潮自由港<span class="sk-yr">龙庭纪 7529 年</span></h3>
+      <p>Khaën 明知母亲是自刎，却任由“大统领弑后”的流言在各境雅尔与氏族间传开，并以“讨伐弑后之君”的名义在南部边疆起兵。人人都信这个罪名，因为此前已有两位前妻死在他父亲手里。</p>
+      <p>他几百年的准备在这时见了成效：边军一夜之间换了旗帜，两位前王后的母族也有一部分倒向了他。这些母族并没有原谅他，只是想借他的刀。</p>
+      <p>北上之前，Khaën 先拿下了灰潮自由港。港内由狼裔和熊裔水手组成的商团武装和护港船队被击溃，全部缴械。拒降的商船被凿沉，其余船只和船员一律扣押。灰潮对他有三重用处：</p>
+      <ul class="sk-uses">
+        <li><span class="sk-k">封住南方海路</span>防止魔族趁极渊内乱渡海北上，保住大军后方。</li>
+        <li><span class="sk-k">组建舰队</span>他靠港内的船坞、地渊族船匠和扣押的商船，很快拼出了一支只听命于自己的舰队。</li>
+        <li><span class="sk-k">充作军费</span>商会金库和关税全部拿来养军。</li>
+      </ul>
+      <p>他急于率主力北上，没有余力在灰潮留驻重兵，所以没有用言灵高压镇服，而是和人鱼缔结了《归岸之约》。极渊一方废除沿用数千年的上岸禁令，归还沿岸祖地，并下令凿去雾钟上的缚钟咒印；人鱼一方则承诺不为敌船引航，雾季时还要把敌船引入暗礁区。</p>
+      <p>这时，海峡对岸撒旦家的主力正在西线和天使鏖战，诸邦无暇北顾。</p>
+    </li>
+
+    <!-- 3 -->
+    <li class="sk-sec" id="sk-3">
+      <h3><span class="sk-n">3</span>海布拉希尔群岛失守与北线对峙<span class="sk-yr">龙庭纪 7529 — 7530 年</span></h3>
+      <p>Khaën 用扣押的船只编成一支分舰队，攻占了海布拉希尔群岛。群岛握着海峡唯一的淡水，岛上的穆尔根人鱼也参照灰潮的先例，被纳入极渊的引航体系。至此，大舰队走的灰潮航路和小船跳岛走的群岛航路全被切断。</p>
+      <p>与此同时，王军南下据守永冻高原南缘，和 Khaën 留在南境的部队对峙，双方只有几次试探性的交锋。</p>
+    </li>
+
+    <!-- 4 -->
+    <li class="sk-sec" id="sk-4"data-trigger>
+      <h3><span class="sk-n">4</span>围困赫斯珀洛斯王国<span class="sk-yr">龙庭纪 7530 — 7532 年春</span></h3>
+      <p>赫斯珀洛斯冬天也能耕种，是大军北上翻越高原唯一能指望的粮仓，也是走廊上绕不开的陆路。古魔和龙族并无世仇，但 Khaën 非拿下它不可。</p>
+      <p><span class="sk-k">孤立无援</span>两条海路断绝后，王国陷入战略孤立。诸邦为要不要出兵争论不休：撒旦家主力抽不开身；玛门家怕战火波及商路；路西法家据传乐见赫斯珀洛斯衰落；只有利维坦家明确主张出兵，但没有一家响应。</p>
+      <p><span class="sk-k">最后的暗道</span>围城期间，玛门家旗下的沃海恩商团借浅海走私线，以平时数倍的价码给王庭运进军械和药材，回程运走王室典当的古物和典籍。诸邦议事时，沃海恩在玛门家内部始终主张观望。</p>
+      <p><span class="sk-k">王庭陷落</span>古魔王军拼死据守，把战事拖了将近两年。第四年春，王庭终于被攻破，Grenat Hesperoth 的父母和兄长全部战死。</p>
+      <p>[[4]]：Khaën 在倾颓的偏殿废墟里 [[12]]，[[6]]。[[50]]。[[13]]，下令把 [[8]] 秘密扣下押往后方，[[8]]。战后清点，Hesperoth 王室成员几乎全部殒命。</p>
+    </li>
+
+    <!-- 5 -->
+    <li class="sk-sec" id="sk-5">
+      <h3><span class="sk-n">5</span>断契之乱与 Drakmor 倒戈<span class="sk-yr">龙庭纪 7530 — 7532 年</span></h3>
+
+      <h4 class="sk-sub">断契之乱<small>Eiðrof · 7530 — 7531 年</small></h4>
+      <p>王后自刎，Khaën 在南境起兵，先代大统领的威势开始动摇。长兄 Vhorsk 认定时机已到，和次兄 Morvane 一起公开弃去王姓，改随母姓，在王都以北发动兵变。北境不少对王庭积怨已久的 Drakmor 旧部、年轻族人和附庸家族打着家族旗号前去投奔，家主 Haldor 始终没有下过一道禁令。</p>
+      <p>兄弟二人所求本就不同：Vhorsk 要的是父亲的承认，Morvane 要的是父亲的死。次兄不愿让长兄独占名分，两人很快由联手转为内讧。最后次兄死于长兄之手，长兄也因此背上了弑亲之罪。</p>
+      <p>随后，长兄率兵进逼王都。先代大统领没有出战，只在城下用古龙语说了一句话，长兄便当着两军的面自毁神核而死。在场的人都看见了同样的结果：长兄的龙鳞从翼根开始一片片失去光泽，他自己没有反抗，也没有发出声音。</p>
+      <p>这是先代大统领在位期间最后一次公开动用言灵。随二子举事的 Drakmor 旧部几乎无人生还。平乱抽空了王都周边的大半兵力，强行催动这道言灵也让先代大统领本人元气大伤。</p>
+
+      <h4 class="sk-sub" id="sk-drakmor-turn">Drakmor 倒戈<small>约 7531 — 7532 年</small></h4>
+      <p>史家也称之为 Drakmor 献图。这次倒戈没有发生任何交战。Drakmor 家史里，这几年只记了一句“家主闭门不出”。</p>
+      <p>史家通常以长兄败亡作为倒戈的起点，但也有人认为，这件事在断契之乱期间就已经开始了。随着 Hjördís 的两个儿子相继死去，Drakmor 氏在王庭已经没有任何筹码。更要命的是，二子举事时打的是 Drakmor 的旗号，族中旧部也确实随之北上。以先代大统领的暴戾，等南境平定，下一个被清算的必然是这个北方世家。</p>
+      <p>这时的 Drakmor 氏早已不是当年镇守北疆的军功世家。先代大统领登基五百年来，凛风山口划归王庭直属，永冻高原驻防被拆分，嫡系子弟被留在王都做人质，历次冰原征伐又一再抽调族兵打头阵。断契之乱更带走了北境仅存的旧部。到 7531 年，Drakmor 氏手中不过是祖地和少量亲卫。但北疆防线本是 Drakmor 氏世代所筑，王庭接管了城墙与驻军，却不知道阵眼、冰道和换防的空当在哪里。</p>
+      <p>对骄傲的 Drakmor 氏来说，向“害死 Hjördís 的仇人与那个女人所生的儿子”低头是奇耻大辱。但眼下能杀掉暴君的，唯有南境这一把刀；而 Drakmor 氏拿得出手的，也仅有防线上的这些秘密。</p>
+      <p>Khaën 起兵第四年，这笔冷酷的交易成形。出面的是旁支的 Sigrún。她这一脉世代掌管 Drakmor 的阵图，凛风山口移交王庭之前，她曾在那里任副将，此后被调去管冰道驿站，闲置了几百年。永冻高原与凛风山口的布防情报，经她手中的驿站一段段送往南境。与此同时，家主 Haldor 向王庭上表请罪，闭门谢客，按兵不动。</p>
+      <p>如果 Khaën 失败，家主随时可以弃车保帅，把一切推给“擅行其事”的旁支，而 Sigrún 从一开始就知道，被弃的那颗车就是她自己；如果 Khaën 获胜，这份情报就是 Drakmor 氏换取战后存续的投名状。</p>
+      <p>Khaën 后来敢翻越凛风山口、从背后打穿王都，靠的正是这份情报。他走的路线、选的时节、破阵的位置，都出自 Sigrún 的阵图。</p>
+
+      <div class="sk-figs">
+        <article class="sk-fig">
+          <div class="role">家主 · 主谋</div>
+          <div class="nm">Haldor Drakmor</div>
+          <div class="sub">霜龙 · Drakmor 纯血 · 断契之乱时年约九百余岁</div>
+          <p>Hjördís 的胞弟，Vhorsk 与 Morvane 的舅父。长姐被弃之后的五十一年里，他眼看着她神核一天天枯竭。龙庭记载说，他在 Hjördís 的葬礼上一言不发，此后再也没有在公开场合提起过她。</p>
+          <p>接任家主后，先代大统领削权的每一道命令他都照办了：交出凛风山口，送子弟入朝，调族兵出征冰原。龙庭因此认为他软弱，或者早已被驯服。一般认为，Haldor 很早就看清了 Drakmor 氏没有正面对抗的本钱，唯一的活路是活得比暴君久。</p>
+          <p>二子举事时，他没有禁止旧部北上投奔。有人说这是默许，他想借外甥的手试探先代大统领还剩多少力量；也有人说他是故意放走族中最不安分的一批人，让王庭替他把隐患清干净。他终其一生没有亲口承认过这笔交易。</p>
+        </article>
+        <article class="sk-fig">
+          <div class="role">旁支 · 经手人</div>
+          <div class="nm">Sigrún Drakmor</div>
+          <div class="sub">霜龙 · Drakmor 混血</div>
+          <p>出身旁支中世代掌管阵图的一脉。凛风山口移交王庭之前，她在那里任副将。移交后被调去管冰道驿站，名义上是平调，实际上闲置了几百年。</p>
+          <p>也正因为这样，她走遍了永冻高原和凛风山口的每一条冰道，比王庭驻军更清楚哪里的冰层会在什么时节变薄，哪处阵眼早已年久失修。</p>
+          <p>一般认为，“旁支出面、家主按兵不动”的安排就是她自己提出的。所谓弃车保帅，被弃的那颗车本来就是她。有记载说她的独子随 Vhorsk 举事，死在平乱之中。</p>
+        </article>
+      </div>
+
+      <p class="sk-bridge">事实上，这种在明面上规避表态、暗地里以最小代价押注战局的做法，并非 Drakmor 氏一家的孤例，而是整场内战期间各大纯血氏族共通的生存逻辑。</p>
+
+      <h4 class="sk-sub">剑世期间诸氏族动向<small>龙庭纪 7528 — 7532 年</small></h4>
+      <p>剑世期间，除王族 Valdris 外，四大纯血氏族没有一家以家主名义公开站队。Drakmor 氏的旧部打着家族旗号投奔二子，Aurveth 氏的矿区事实上成了南军的后方，但两家家主在龙庭的正式表态都是“请罪”或“被胁”。Thalvoren 氏和 Eldhjarn 氏则没有真正卷进去，各有各的理由。</p>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>氏族</th><th>公开立场</th><th>实际动向</th><th>战后处境</th></tr></thead>
+        <tbody>
+          <tr><td>Drakmor（霜龙）</td><td>闭门请罪，按兵不动</td><td>默许旧部投奔二子；后由旁支献出北疆阵图</td><td>家名与祖地保留，不赏不罚</td></tr>
+          <tr><td>Aurveth（金龙）</td><td>上表称矿区为南军所占</td><td>自 7139 年起与 Khaën 结盟，剑世期间持续供给矿产</td><td>矿区世袭权得到确认，截留之例被收回</td></tr>
+          <tr><td>Thalvoren（渊龙）</td><td>首召以潮期推辞，再召奉命封海</td><td>只封外海深水，南军舰队贴岸而行，畅通无阻</td><td>南方海面改归港督府和海军；新王没有追究，也不再倚重</td></tr>
+          <tr><td>Eldhjarn（烬龙）</td><td>闭炉</td><td>不为任何一方锻造兵器</td><td>为新王重铸王冠与血印</td></tr>
+        </tbody>
+      </table></div>
+
+      <!-- Drakmor -->
+      <details class="sk-fold">
+        <summary><span class="sk-fold-t">Drakmor 家族</span><span class="sk-fold-s">霜龙 · 献图而不认</span><span class="sk-fold-a" aria-hidden="true"></span></summary>
+        <div class="fold-body">
+          <div class="sk-stage">剑世前的处境</div>
+          <p>Drakmor 氏是最早押注 Ysveraun 的世家。6823 年 Hjördís 被弃以后，这笔投资只剩下她的两个儿子。先代大统领在位五百年间，凛风山口划归王庭直辖，永冻高原的驻防被拆分，嫡系子弟被留在王都做人质，族兵也一再被抽调到冰原打头阵。到剑世前夕，Drakmor 氏名义上仍支持长兄 Vhorsk 继位，实际上已经没有正面对抗的本钱。</p>
+          <div class="sk-stage">7528 — 7529 年 · 观望</div>
+          <p>王后自刎、“弑后”流言四起时，Drakmor 氏没有任何公开表态。Khaën 南境起兵的第一年，家主 Haldor 也没有出兵配合王军。王军南下据守永冻高原南缘时，用的是王庭直属的驻军，Drakmor 族兵没有参与。</p>
+          <div class="sk-stage">7530 — 7531 年 · 断契之乱</div>
+          <p>二子弃去王姓、改随母姓起兵后，北境的 Drakmor 旧部、年轻族人和附庸家族打着家族旗号前去投奔，Haldor 始终没有下过一道禁令。这件事有两种读法。一种认为他想借外甥的手，试探先代大统领还剩多少力量。另一种认为他是有意放走族中最不安分的人，让王庭替他清理隐患。随二子举事的旧部几乎无人生还。</p>
+          <div class="sk-stage">7531 — 7532 年 · 献图</div>
+          <p>两个外甥相继死去后，Drakmor 氏在王庭已经没有任何筹码。二子起兵时打的又是家族旗号，Drakmor 氏因此成了先代大统领下一个必然清算的对象。旁支的 Sigrún 出身世代掌管阵图的一脉，当时管着冰道驿站。永冻高原和凛风山口的布防情报经她的驿站一段段送往南境。同一时间，Haldor 向王庭上表请罪，从此闭门谢客。</p>
+          <div class="sk-stage">战后</div>
+          <p>王都陷落后，Haldor 是最早来宣誓效忠的世家家主之一。觐见在王座厅进行，不到一刻钟就结束了。Haldor 以真名立誓效忠新王，誓词只说 Drakmor 氏“从未与王座为敌”。Khaën 接受了誓言，两人都没有提到凛风山口。</p>
+          <p>和先王时代相比，Drakmor 氏战后的处境几乎没变。祖地和家名都保留了下来，凛风山口仍归王庭直辖。先王时代被留作人质的嫡系子弟，如今换了个说法，仍要按惯例到王都任职。龙庭里有人觉得新王对功臣太冷淡；也有人认为，一个先后两次押错注的家族能有这个结局，已经算好的了。很少有人注意到，Khaën 登基后最早下的命令之一，就是重建凛风山口和永冻高原的全部阵眼，而参与这项工程的人里没有一个姓 Drakmor。</p>
+          <p>Khaën 究竟怎么看 Drakmor 氏，至今没有定论。这个家族帮他拿下了王都，可它也是两位兄长的母族。他幼年受欺凌的那些年里，Drakmor 氏从没站出来替他说过一句话。何况这份功劳一旦公开，人们就会说新王的王座是靠一份叛徒的情报换来的。于是新王和 Drakmor 氏守着同一个说法：断契之乱期间，Drakmor 氏从未私下与任何一方往来。这个说法一直沿用到今天，其中有几分是真的，双方都没有兴趣深究。</p>
+          <p>战后不久，Haldor 以私通外敌的罪名把 Sigrún 逐出家族。Drakmor 氏的家族纪年里，关于此事只有一行记录：“旁支一女，未经家主许可，擅自行事。”Khaën 对此没有任何表示。据说多年以后，他曾独自去过一趟极北的冰道驿站。</p>
+        </div>
+      </details>
+
+      <!-- Aurveth -->
+      <details class="sk-fold">
+        <summary><span class="sk-fold-t">Aurveth 家族</span><span class="sk-fold-s">金龙 · 供矿而留表</span><span class="sk-fold-a" aria-hidden="true"></span></summary>
+        <div class="fold-body">
+          <div class="sk-stage">剑世前的处境</div>
+          <p>7055 年 Orlaith 神核枯竭而死，没有留下子嗣，Aurveth 氏在王庭已经没有血脉可依。该氏看准先代大统领独重纯粹真血，从当年起就暗中向年仅 16 岁的 Khaën 递出善意并安插眼线。约 7139 年 Khaën 出镇南境，双方正式结成截留矿产的同盟。到剑世前夕，南境矿区一大半的产出已经通过 Aurveth 氏的账目流进 Khaën 的军械库，前后将近四百年。</p>
+          <p>史家常指出这桩同盟里的一层别扭：取代 Orlaith 成为王后的，正是 Khaën 的生母 Ysmeira。Aurveth 氏并没有原谅这一脉，只是需要借 Khaën 的刀。</p>
+          <div class="sk-stage">7528 — 7529 年 · 流言与起兵</div>
+          <p>据传“大统领弑后”的流言最早就是从南境矿区的商路上传开的。Aurveth 氏有 Orlaith 的旧事在前，说出来格外有分量。这一说法没有确证，但后世多数史家认为，就算 Aurveth 氏不是源头，也至少推了一把。</p>
+          <p>Khaën 起兵后，家主 Fiachra Aurveth（Orlaith 的胞兄）随即向龙庭上表，说南境矿区“为南军所据，族人困守矿城，不能自主”。这份奏表给 Aurveth 氏留了一条后路：南军若败，矿产流向南境可以算作被迫；南军若胜，奏表也挑不出背叛新王的字句。</p>
+          <div class="sk-stage">7529 — 7532 年 · 供矿</div>
+          <p>剑世期间，南境矿区的产出几乎全部转入南军。金龙能感知地底矿脉，矿城在战时开出了几处新矿。南军军械库的储备在四年战事里始终没有告急，一般认为这要归功于 Aurveth 氏。不过北征后期最大的几笔开支，例如凛南买路，动用的是灰潮金库，没有用 Aurveth 的钱。有史家认为 Khaën 是有意这样分开的。</p>
+          <p>留在王都的 Aurveth 族人在起兵后被软禁。先代大统领忙于应付南北两线，没有对他们下手，王都陷落后这些人全部获释。</p>
+          <p>另有一说流传较广：Aurveth 氏内部有人相信本族曾在 Valdris 之前执掌龙庭，盼着这场父子相残把 Valdris 一脉耗干。这种说法多出自对 Aurveth 氏不满的龙庭旧臣，正式记载中没有。</p>
+          <div class="sk-stage">战后</div>
+          <p>新王确认了 Aurveth 氏对南境矿区的世袭权，Aurveth 氏也没有因战时的账目受到追究。但 Khaën 登基后不久就下令，南境矿税按旧额直接上缴王庭，不再经过氏族账目周转。没有人比他更清楚截留是怎么做的，这条路由他亲手堵上了。</p>
+          <p>据传 Aurveth 氏战后曾试探着向新王提亲，被 Khaën 一句“不必”挡了回去。自 Orlaith 起，Aurveth 氏两代押在外戚之位上的指望都落了空。</p>
+        </div>
+      </details>
+
+      <!-- Thalvoren -->
+      <details class="sk-fold">
+        <summary><span class="sk-fold-t">Thalvoren 家族</span><span class="sk-fold-s">渊龙 · 奉召而封外海</span><span class="sk-fold-a" aria-hidden="true"></span></summary>
+        <div class="fold-body">
+          <div class="sk-stage">剑世前的处境</div>
+          <p>Thalvoren 氏世袭掌管帝国的外海和深水航路，极少上岸，也很少出席龙庭议事。先代大统领在位五百年间，这个家族几乎是唯一没被削过权的大世家。一般认为，原因不在于先王忌惮它，而在于它从不在陆上争任何东西。</p>
+          <p>渊龙和人鱼向来按水深分界：深海归渊龙，浅海归人鱼。至于岸上定什么规矩，Thalvoren 氏从来不管。北方龙族收缩防线以后，灰潮转为多族商会自治的自由港，从此不在 Thalvoren 氏的航路之内。渊龙守的是自由港以外的外海，对这座港口的态度和对诸邦一样：不入港，不收税，也不过问港里的事。</p>
+          <div class="sk-stage">7529 — 7530 年 · 潮期未至</div>
+          <p>南军用扣押的商船拼成舰队，沿西海岸为北上大军运兵输粮，分舰队又攻占海布拉希尔群岛，切断了两条海路。先代大统领传召 Thalvoren 家主赴龙庭议事，要求渊龙封锁航路、截断南军的海上补给。</p>
+          <p>第一次传召，家主没有来，只遣使带回一句“潮期未至”。当时北海正值封冻前后，族人散在冰架外的深水里，要等开潮才聚得齐。这个理由龙庭也驳不倒。</p>
+          <p>第二次传召，渊龙应了。开潮以后，Thalvoren 氏确实出海南下，也确实封了航路，封的是外海的深水航路。南军的船队从头到尾贴岸而行，没有一条船进过深水。渊龙沿外海一路南下，到海布拉希尔群岛外侧时，群岛已经失守，南军的补给线早已稳住。</p>
+          <p>龙庭的记载里关于渊龙只有两条，前一条是“潮期未至”，后一条是“渊龙已封外海”。只看文书，Thalvoren 氏两次都回了话，第二次还出了兵，找不出抗命的地方。</p>
+          <p>这件事有几种解释：</p>
+          <ul class="sk-uses">
+            <li><span class="sk-k">陆事说</span>Thalvoren 氏向来认为王位归属是陆上的事，海族不必过问。可是公开拒绝就等于站了队，所以它们选择照办，但办得没有用处。</li>
+            <li><span class="sk-k">海防说</span>战前帝国防范魔族渡海，靠的是两道屏障，一道是渊龙的外海，一道是充当缓冲的中立自由港。灰潮落入南军之手，雾季又有人鱼把敌船引向暗礁，南方海路反而比战前封得更严。渊龙没有理由去拆这道墙。</li>
+            <li><span class="sk-k">旧怨说</span>渊龙一向认为，用咒印驱使海族是陆上的做法。缚钟咒印压在海上几千年，渊龙对它早有不满，乐见它被凿去。</li>
+          </ul>
+          <p>不管是哪种原因，结果都一样：先王赢了，渊龙出过兵；王储赢了，渊龙没挡过他的路。</p>
+          <div class="sk-stage">战后</div>
+          <p>新王没有追究 Thalvoren 氏战时的作为。但南方海面从此改归港督府和海军，不再交给渊龙。他也不再倚重这个家族。</p>
+        </div>
+      </details>
+
+      <!-- Eldhjarn -->
+      <details class="sk-fold">
+        <summary><span class="sk-fold-t">Eldhjarn 家族</span><span class="sk-fold-s">烬龙 · 闭炉</span><span class="sk-fold-a" aria-hidden="true"></span></summary>
+        <div class="fold-body">
+          <div class="sk-stage">剑世前的处境</div>
+          <p>Eldhjarn 氏聚居在火山群，是龙族的锻造氏族，王冠、血印印章和各类誓约器物大多出自其熔炉。外族常把烬龙鳞缝间的微光误认为燥火，其实这一族以沉稳耐心著称。</p>
+          <div class="sk-stage">7529 — 7532 年 · 闭炉</div>
+          <p>剑世爆发后，Eldhjarn 氏援引族中古律“烬炉不铸同族相残之刃”，封了炉，先代大统领和南军的兵器订单一概不接。断契之乱时二子也派人来求过刀剑，同样被拒。</p>
+          <p>史家普遍认为这是剑世四年里最干净的一种中立：它不偏任何一方，也确实谁都没帮。南军的兵器来自南境军械库和地渊族工匠，王军用的是王都库存，双方都没有因此吃亏，也都没有理由事后追究。</p>
+          <div class="sk-stage">战后</div>
+          <p>7532 年冬，王都陷落后不久，Eldhjarn 氏重新开炉。第一件活计是为新王重铸血印：旧血印和 Ysveraun 本人绑定，随他的死失去了效力。</p>
+          <p>还有一则只见于宫廷私记的传闻：Eldhjarn 家主曾按古律请求熔毁那柄先后要了两条 Valdris 性命的龙骨短匕，Khaën 拒绝了。短匕此后不知所踪。</p>
+        </div>
+      </details>
+
+      <h4 class="sk-sub">评述</h4>
+      <p>后世评价剑世期间的四大家族，常说的一句是“没有一家站在王座一边，也没有一家站在新王一边”，不过这话只在文书上成立。Drakmor 献了图却不认，Aurveth 供了矿却留着奏表，Thalvoren 奉了召，封的却是没有敌船的外海，Eldhjarn 谁也不帮。</p>
+      <p>新王登基后，明面上对四家不赏不罚，暗里各收回了一样东西：凛风山口的阵眼不再经 Drakmor 之手，南境矿税不再过 Aurveth 的账目，南方的海也不再交给 Thalvoren。只有 Eldhjarn 什么也没丢，新王的血印仍交给它的炉子来铸。龙庭普遍认为，他对这些算计心里有数。</p>
+    </li>
+
+    <!-- 6 -->
+    <li class="sk-sec" id="sk-6">
+      <h3><span class="sk-n">6</span>融誓之役<span class="sk-yr">龙庭纪 7532 年夏</span></h3>
+      <p>古誓圣殿国所在的高原终年积雪，没有地热，只有短暂的夏季能通行大军。Khaën 挑在冰雪消融后发兵，正赶上圣殿一年一度的启殿祭礼，各地朝圣者云集山上。重骑兵长驱直入，圣殿卫队人数寥寥，几乎没能组织起抵抗，圣殿很快被攻陷踏平。这是历史上第一次有人对圣殿动兵。</p>
+    </li>
+
+    <!-- 7 -->
+    <li class="sk-sec" id="sk-7">
+      <h3><span class="sk-n">7</span>凛南买路<span class="sk-yr">龙庭纪 7532 年夏末</span></h3>
+      <p>凛南公国背靠凛风山口，是翻山前最后一片平地，本地粮食全靠南方运进来。Khaën 用灰潮的金库重金买路，公族收了钱，答应放行，暗地里却派人翻山去王都报信。事情败露后，Khaën 屠了城，封锁关口，切断了山口南北的消息。</p>
+    </li>
+
+    <!-- 8 -->
+    <li class="sk-sec" id="sk-8">
+      <h3><span class="sk-n">8</span>王都之战<span class="sk-yr">龙庭纪 7532 年秋冬</span></h3>
+      <p>大军翻过凛风山口，几周后兵临王都，从背后打穿了王军一直以为最安全的后方。王都陷落时，先代大统领没有逃，独自坐在王座上等他。临死前，父亲说：</p>
+      <figure class="sk-last">
+        <p class="sk-words">“Sa, ven khorna <span class="v">vael</span> — <span class="v v2">dris</span>'ath.”</p>
+        <span class="sk-merge" aria-hidden="true">Val·dris</span>
+        <p class="sk-tr">你终于成了我想要你成为的样子。</p>
+      </figure>
+      <p>句末的 vael 和 dris 连读，正是王族的姓氏 Valdris。父亲到死都认定，这个弑父的儿子是 Valdris 家训锻造出的最完美的作品，就连这一刀也是他锻出来的。</p>
+      <p>Khaën 没有回答。他用母亲自刎的那柄龙骨短匕，亲手结束了父亲。这是他一生中亲手杀死的唯一一条龙。</p>
+      <aside class="sk-note"><span class="sk-k">短匕的下落</span>这柄匕首先后要了 Valdris 两条命，又是世上少有能伤到纯血黑龙的东西，如今就收在北境庄园里，只有他知道放在哪。</aside>
+      <p>于龙庭纪 7532 年，Khaën 继任极渊大统领。继任之后，朝臣提议更改国号，好和旧朝划清界限，Khaën 拒绝了。帝国至今仍叫 The Valdris Empire，他自己也沿用这个姓氏，对外只说“不必”。</p>
+    </li>
+
+  </ol>
+</section>`},
+
+
+
+/* ———————— 三 · 幽期 ———————— */
+{t:'era',id:'ab-dark',no:'三',title:'幽期',range:'7532 冬 — 7534 春'},
+{t:'row',y:'7532',s:'冬',k:493,body:`<p class="ab-note-s">本段据龙庭档案节录，涉密处依档案原样涂黑。</p>`},
+{t:'block',html:`<div class="ab-dossier">
+<span class="ds-mark">Allra leyniligastr</span>
+<div class="ds-head"><span>龙庭档案 · 卷号 [[4]]</span><span>本卷涉机密，以下为涂黑后的节录</span></div>
+<h3 class="ds-title">熄火者计划<span class="orig">Slökkvir</span></h3>
+<div class="ds-code">HERR·7532·SL</div>
+<div class="table-wrap"><table><tbody>
+<tr><td>项目代号</td><td>Slökkvir</td></tr>
+<tr><td>归口与权限</td><td>直属大统领军务系统，不经龙庭</td></tr>
+<tr><td>参与单位</td><td>大统领直属军务署（督办）；押送队；实验组；地渊族匠人（限 KK-II）；看守。[[6]]</td></tr>
+<tr><td>项目前身</td><td>Kælir（冷却者），先代大统领 Ysveraun 设立（HERR·7140·KÆ），后封存</td></tr>
+<tr><td>起止时间</td><td>龙庭纪 7532 年冬 — 7534 年春</td></tr>
+<tr><td>受试体</td><td>Gripr I（第一号物）</td></tr>
+<tr><td>立项名目</td><td>寻找平息燥火的方法</td></tr>
+<tr><td>最终结果</td><td>档案判定为「终止」</td></tr>
+</tbody></table></div>
+<p>由于直接涉及大统领本人的燥火隐秘，该计划绕开龙庭与谱典院，作为最高机密直接纳入大统领军务系统管辖。内部实行严格的权限隔离：战俘转籍、器械维护与核心实验分属不同环节，彼此互不统属；地渊族匠人仅获准在冷窖第二层（KK-II）活动，通往主实验层（KK-III）的通道由专职看守封锁。项目终止后，冷窖下层遭龙火熔毁，原始日志与名册大多焚毁，现有的职能界定主要依据残存的涂黑证词与终止页推演还原。</p>
+<h4 class="ds-h">实验场所 · 冷窖 Kaldakjallari</h4>
+<p>位于王都宫城地下，第三层以下压着一段精灵古王国时代的石造穹室，龙族在废墟上建都时把它留作地基。此处没有地热，常年冰冷，比地表还冷。</p>
+<div class="table-wrap"><table><thead><tr><th>代码</th><th>名称</th><th>用途</th><th>现状</th></tr></thead><tbody>
+<tr><td>KK-I</td><td>冰窖</td><td>内廷储冰，供仆役日常取冰</td><td>照常使用</td></tr>
+<tr><td>KK-II</td><td>前厅</td><td>器械间、样本库、冷却系统</td><td>熔封</td></tr>
+<tr><td>KK-III</td><td>穹室</td><td>主实验层，穹顶为精灵时代遗存；冷却者计划与熄火者计划都在这一层进行</td><td>熔封</td></tr>
+<tr><td>KK-III-L</td><td>光台</td><td>穹顶唯一的光井（Ljósbrunnr）正下方，每天只有很短一段时间能照到日光</td><td>熔封；光井已从上方以龙火封死</td></tr>
+</tbody></table></div>
+<h4 class="ds-h">项目进程</h4>
+<p>王都陷落后，[[8]] 从后方被押进王都地下 [[6]]。十五个月从这一天算起。</p>
+<dl class="ds-steps">
+<dt>第 1～6 个月</dt><dd>[[24]] [[20]] [[28]]</dd>
+<dt>第 7～8 个月</dt><dd>证词其余部分 [[10]]。此后，大统领下令清场，叫停 [[2]] 项实验。</dd>
+<dt>第 9～14 个月</dt><dd>7533 年前后，北境腹地的冻原深处有一座庄园秘密动工。位于：[[8]]。</dd>
+<dt>第 15 个月</dt><dd>[[4]] 因 [[2]] 衰竭，[[12]]。同月，王都地下实验室被抹平 [[6]]。大统领 [[4]] 神核 [[16]]。<span class="ds-aside">（涉古龙语法则部分，整段涂黑。）</span></dd>
+</dl>
+<p>7534 年春，Hlývík 建成。[[32]]</p>
+<h4 class="ds-h">卷宗目录（部分）</h4>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>名称</th><th>内容</th><th>状态</th></tr></thead><tbody>
+<tr><td>SL / INN</td><td>入窖簿</td><td>押送记录；受试体由战俘转为官奴的文书</td><td><span class="ds-st ds-burnt">焚毁</span></td></tr>
+<tr><td>SL / GR-I</td><td>受试体册</td><td>Gripr I 的体征与体重变化曲线</td><td><span class="ds-st ds-burnt">焚毁</span></td></tr>
+<tr><td>SL / SÝN</td><td>样本册</td><td>样本编号 SL-I-001 ~ SL-I-4[[2]]</td><td><span class="ds-st ds-burnt">焚毁</span></td></tr>
+<tr><td>SL / DAG</td><td>实验日志</td><td>每日实验记录，内含受试体的书面请求原件</td><td><span class="ds-st ds-burnt">焚毁</span></td></tr>
+<tr><td>SL / VITN</td><td>实验员证词</td><td>设施封口前取得</td><td><span class="ds-st ds-kept">存 · 关键内容涂黑</span></td></tr>
+<tr><td>SL / LOK</td><td>终止页</td><td>页内只有「终止」二字和龙印火漆</td><td><span class="ds-st ds-kept">存</span></td></tr>
+<tr><td>HERR·7140·KÆ</td><td>冷却者计划全卷</td><td>先代大统领所设项目的全宗</td><td><span class="ds-st ds-sealed">封存，未启</span></td></tr>
+</tbody></table></div>
+<div class="ds-lok" id="ab-lok"><span class="ds-lok-code">HERR·7532·SL / LOK</span><div class="ds-lok-word">终止</div>
+<svg class="ds-seal" viewBox="0 0 100 100" role="img" aria-label="龙印火漆"><path d="M50 4c9 1 14 6 22 7 9 2 14 9 17 17 2 8 8 13 7 22-1 9-6 14-8 22-3 9-10 13-18 17-8 3-12 8-21 7-9 0-14-5-22-8-8-4-13-10-16-18C8 64 3 59 4 50c1-9 6-14 8-22 3-8 9-13 17-16 8-4 12-9 21-8z" fill="#8f2a20"/><circle cx="50" cy="50" r="31" fill="none" stroke="#c46a5a" stroke-width="1.6" opacity=".7"/><circle cx="50" cy="50" r="26" fill="none" stroke="#5e1a13" stroke-width="1" opacity=".6"/><text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#e7b2a6" opacity=".9" style="font-family:'Noto Sans Runic','Segoe UI Historic',sans-serif">ᛟ</text></svg>
+</div>
+</div>`},
+{t:'row',y:'7534',s:'春',k:495,title:'冷窖下层熔封',
+ body:`王都宫城地下冷窖的第二、三层为龙火熔毁，穹顶唯一的光井从上方封死。现存档案没有记录原因。<p>同年，大统领移居北境。</p>`},
+
+/* ———————— 四 · 隐世 ———————— */
+{t:'era',id:'ab-hidden',no:'四',title:'隐世',range:'7534 — 至今'},
+{t:'block',html:`<div class="ab-h">西部走廊并入帝国</div><ul class="ab-lands">
+<li><div class="nm">灰潮自由港<small>→ 灰潮港督府</small></div><p>名义上保留「自由港」的称号和商会议事会，实际由港督与驻港龙军掌权，是极渊南方舰队的母港。《归岸之约》一直有效。<a class="ab-ref" href="index.html#land-graytide">↗ 卷一</a></p></li>
+<li><div class="nm">海布拉希尔群岛<small>→ 群岛引航区</small></div><p>不设港督，由海军直接管辖。群岛的淡水是极渊船只南下唯一的补给点。<a class="ab-ref" href="index.html#land-hybrasil">↗ 卷一</a></p></li>
+<li><div class="nm">赫斯珀洛斯王国<small>→ 赫斯珀洛斯故地</small></div><p>不设封君，由军方屯田官管辖，台地成了北境军的粮仓之一。王庭废墟至今没有重建，禁止任何人进入。恶魔诸邦从未承认这次吞并。<a class="ab-ref" href="index.html#land-hesperus">↗ 卷一</a></p></li>
+<li><div class="nm">古誓圣殿国<small>→ 圣殿废墟</small></div><p>名义上划入帝国，实际上没有派驻任何官员，只是不许别人占这片地方。古碑下落不明。<a class="ab-ref" href="index.html#land-oath">↗ 卷一</a></p></li>
+<li><div class="nm">凛南公国<small>→ 凛南防区</small></div><p>公国建制废除，公族绝嗣。屠城后的旧城改建成要塞，凛风山口南北由同一支守军控制。<a class="ab-ref" href="index.html#land-rime">↗ 卷一</a></p></li>
+</ul>`},
+{t:'block',html:`<div class="ab-still" id="ab-still"><p class="ab-still-cap">此后百余年，史官照旧逐年记事，<br>记的多是潮期早晚、港督换任。</p></div>`},
+{t:'row',id:'ab-now',chip:'现在',y:'7642',s:'现在',ago:'',k:603,title:'现状',
+ body:`Khaën Valdris 继位一百一十年。帝国仍叫 The Valdris Empire。`,
+ side:`<p class="ab-s">[[3n]]</p>`}
+];
+</script>
+
+
+<!-- ================= 渲染与动画 ================= -->
+<script>
+(function(){
+  const root=document.documentElement, motion=root.classList.contains('motion'), NOW=7642;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const tl=document.getElementById('ab-tl'), nav=document.querySelector('.topnav');
+  const TRACK={south:'南线',north:'北线',clan:'氏族'};
+
+  const T=s=>(s||'')
+    .replace(/\[\[law:(\w+)\|([^\]]+)\]\]/g,(m,k,w)=>`<button type="button" class="ab-term" data-law="${k}">${w}</button>`)
+    .replace(/\[\[(\d+)([gn]?)\]\]/g,(m,n,f)=>`<span class="rd${f==='g'?' rd-g':f==='n'?' rd-now':''}" data-n="${n}" role="img" aria-label="此处已涂黑">${'▇'.repeat(+n)}</span>`);
+
+  function ago(e){
+    if('ago' in e) return e.ago;
+    const ns=(String(e.y).match(/\d{3,4}/g)||[]).map(Number); if(!ns.length) return '';
+    const pre=/约/.test(e.y)?'约 ':'';
+    return pre+(ns.length>1?(NOW-ns[0])+'–'+(NOW-ns[1]):(NOW-ns[0]));
+  }
+  function when(e){
+    const a=ago(e);
+    return `<div class="ab-when"><b>${e.y||''}</b>${e.s?`<span class="ab-season">${e.s}</span>`:''}${a!==''?`<span class="ab-ago">距今 ${a}</span>`:''}${e.k!=null?`<span class="ab-k">Khaën ${e.k} 岁</span>`:''}</div>`;
+  }
+  const attrs=e=>`${e.id?` id="${e.id}"`:''}${e.chip?` data-short="${e.chip}"`:''}`;
+
+  /* ---------- 渲染 ---------- */
+  tl.innerHTML=window.ARBOK.map(e=>{
+    switch(e.t){
+      case 'era': return `<div class="part-mark" id="${e.id}" data-short="${e.title}">${e.no} · ${e.title}</div><div class="ab-era"><span class="ab-era-range">${e.range}</span>${e.lead?`<p class="ab-era-lead">${e.lead}</p>`:''}</div>`;
+      case 'gap': return `<div class="ab-gap"><span>${e.text}</span></div>`;
+      case 'page': return `<section class="ab-page"${attrs(e)}>${T(e.html)}</section>`;
+      case 'block': return `<div class="ab-row${e.wide?' wide':''}"${attrs(e)}><div class="ab-blockbody">${T(e.html)}</div>${e.wide?'':`<aside class="ab-side">${T(e.side)}</aside>`}</div>`;
+      default: return `<article class="ab-row${e.track?' tr-'+e.track:''} ${e.cls||''}"${attrs(e)}${e.trigger?' data-trigger':''}>${when(e)}<div class="ab-main">${e.track?`<span class="ab-track">${TRACK[e.track]}</span>`:''}${e.title?`<h3 class="ab-title">${e.title}</h3>`:''}<div class="ab-body">${T(e.body)}</div></div><aside class="ab-side">${T(e.side)}</aside></article>`;
+    }
+  }).join('');
+
+  /* ---------- 生卒图 ---------- */
+  const life=document.getElementById('ab-life'), L=window.ARBOK_LIVES;
+  if(life&&L){
+    const A=6450,B=7660,pc=y=>((y-A)/(B-A)*100).toFixed(2)+'%';
+    let h='<div class="lf-inner"><div class="lf-axis">';
+    for(let y=6500;y<=7600;y+=100) h+=`<span style="left:${pc(y)}">${y}</span>`;
+    h+='</div>';
+    L.people.forEach((p,i)=>{
+      const f=p.f?((p.f-p.y0)/(p.y1-p.y0)*100).toFixed(1):null;
+      const bg=f?`linear-gradient(90deg,${p.c} 0%,${p.c} ${f}%,transparent 100%)`:p.c;
+      h+=`<div class="lf-row" style="--ld:${(i*.12).toFixed(2)}s"><div class="lf-name">${p.n}<small>${p.d}</small></div><div class="lf-track">`;
+      (p.p||[]).forEach(k=>{
+        h+=`<i class="lf-pact" style="left:${pc(k.a)};width:calc(${pc(k.b)} - ${pc(k.a)})"></i>`;
+        if(k.x) h+=`<span class="lf-x" style="left:${pc(k.b)}">✕</span>`;
+      });
+      h+=`<span class="lf-bar${p.live?' live':''}" style="left:${pc(p.y0)};width:calc(${pc(p.y1)} - ${pc(p.y0)});background:${bg};color:${p.c}"></span></div></div>`;
+    });
+    h+='<div class="lf-marks">';
+    for(let y=6500;y<=7600;y+=100) h+=`<i class="lf-grid" style="left:${pc(y)}"></i>`;
+    h+=L.marks.map(m=>`<div class="lf-mark" style="left:${pc(m.y)}"><span>${m.t}</span></div>`).join('')+'</div></div>';
+    life.innerHTML=h;
+  }
+
+  /* ---------- 百年僵局刻度 ---------- */
+  const st=document.getElementById('ab-still');
+  if(st) for(let y=7540;y<=7640;y+=10){
+    const d=document.createElement('div'); d.className='ab-tick';
+    d.style.top=((y-7534)/(NOW-7534)*100).toFixed(2)+'%';
+    d.innerHTML=`<span>${y}</span>`; st.appendChild(d);
+  }
+
+  /* ---------- 卷首符文明暗 ---------- */
+  if(motion) document.querySelectorAll('.vol-glyph').forEach(g=>{
+    const cs=[...g.textContent.trim()].filter(c=>c.trim()); g.textContent='';
+    cs.forEach((c,i)=>{ if(i) g.append(' '); const s=document.createElement('span'); s.className='rune'; s.textContent=c;
+      const t=4.5+Math.random()*3.5; s.style.setProperty('--t',t.toFixed(2)+'s'); s.style.setProperty('--d',(-Math.random()*t).toFixed(2)+'s'); g.append(s); });
+  });
+
+  /* ---------- 可见性监视 ---------- */
+  const watchers=[];
+  function watch(els,fn,margin){
+    if(!('IntersectionObserver' in window)){ fn(els); return; }
+    const io=new IntersectionObserver(es=>{
+      if(root.classList.contains('splashing')) return;
+      const vis=es.filter(e=>e.isIntersecting).map(e=>e.target);
+      if(vis.length) fn(vis,io);
+    },{rootMargin:margin||'0px 0px -15% 0px'});
+    els.forEach(el=>io.observe(el)); watchers.push({io,els});
+  }
+  function rearm(){ watchers.forEach(w=>{ w.io.disconnect(); w.els.forEach(el=>{ if(!el.dataset.done) w.io.observe(el); }); }); }
+  document.addEventListener('arbok:open',rearm);
+
+  /* ---------- 页边批注 ---------- */
+  const SIDE='arbok.side';
+  function revealSide(instant){
+    if(tl.classList.contains('side-on')) return;
+    const trig=tl.querySelector('[data-trigger] .ab-side');
+    if(!instant&&motion){
+      let i=0;
+      [...tl.querySelectorAll('.ab-side')].forEach(s=>{
+        if(!s.children.length) return;
+        s.style.setProperty('--sd',s===trig?'0s':(1+(i++)*.2).toFixed(2)+'s');
+      });
+    }
+    tl.classList.add('side-on'); if(instant||!motion) tl.classList.add('side-static');
+    store.set(SIDE,'1'); rearm();
+  }
+  if(store.get(SIDE)==='1') revealSide(true);
+  else{
+    const t=tl.querySelector('[data-trigger]');
+    if(t) watch([t],(v,io)=>{ t.dataset.done='1'; if(io) io.disconnect(); revealSide(false); },'0px 0px -45% 0px');
+  }
+
+  /* ---------- 涂黑 ---------- */
+  const INK='arbok.ink';
+  let inked; try{ inked=new Set(JSON.parse(store.get(INK)||'[]')); }catch(e){ inked=new Set(); }
+  const POOL='之其而以于者也所为不有无此彼然乃若则亦且夫或曰既遂皆未尝复见';
+  const ghost=n=>{let s='';for(let i=0;i<n;i++)s+=POOL[Math.random()*POOL.length|0];return s;};
+  let saveT; const save=()=>{ clearTimeout(saveT); saveT=setTimeout(()=>store.set(INK,JSON.stringify([...inked])),300); };
+  const inks=[...document.querySelectorAll('.rd, .ab-thin')];
+  inks.forEach((r,i)=>{ r.dataset.i=i; });
+  function ink(r,delay){
+    if(r.dataset.done) return; r.dataset.done='1';
+    inked.add(+r.dataset.i); save();
+    const go=()=>{
+      if(r.classList.contains('rd-g')){
+        const orig=r.textContent;
+        r.textContent=ghost(+r.dataset.n); r.classList.add('flash');
+        setTimeout(()=>r.classList.add('inked'),550);
+        setTimeout(()=>{ r.classList.remove('flash'); r.textContent=orig; },1250);
+      }else r.classList.add('inked');
+    };
+    delay?setTimeout(go,delay):go();
+  }
+  if(!motion){ inks.forEach(r=>{ r.classList.add('inked','instant'); r.dataset.done='1'; }); }
+  else{
+    inks.forEach(r=>{ if(inked.has(+r.dataset.i)){ r.classList.add('inked','instant'); r.dataset.done='1'; } });
+    watch(inks.filter(r=>!r.dataset.done),vis=>{
+      vis.filter(r=>!r.closest('.ab-side')||tl.classList.contains('side-on'))
+         .sort((a,b)=>a.dataset.i-b.dataset.i)
+         .forEach((r,j)=>ink(r,j*140));
+    });
+  }
+
+  /* ---------- 生卒图展开 ---------- */
+  if(life){ if(!motion) life.classList.add('in'); else watch([life],(v,io)=>{ life.classList.add('in'); life.dataset.done='1'; if(io) io.disconnect(); }); }
+
+  /* ---------- 终止页 ---------- */
+  const lok=document.getElementById('ab-lok');
+  if(lok){
+    if(!motion||store.get('arbok.lok')) lok.classList.add('sealed','instant');
+    else watch([lok],(v,io)=>{ lok.classList.add('sealed'); lok.dataset.done='1'; store.set('arbok.lok','1'); if(io) io.disconnect(); },'0px 0px -25% 0px');
+  }
+  /* ---------- 敲章 ---------- */
+  const stamp=document.querySelector('.ab-dossier .ds-mark'), dos=stamp&&stamp.closest('.ab-dossier');
+  if(stamp){
+    if(!motion||store.get('arbok.stamp')) stamp.classList.add('stamped','instant');
+    else watch([dos],(v,io)=>{ stamp.classList.add('stamped'); dos.classList.add('thud'); dos.dataset.done='1'; store.set('arbok.stamp','1'); if(io) io.disconnect(); },'0px 0px -30% 0px');
+  }
+
+  /* ---------- 法则注释 ---------- */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.ab-term'); if(!b) return;
+    const host=b.closest('.ab-main,.ab-blockbody,.ab-page'), k=b.dataset.law;
+    let n=host.querySelector(`.ab-lawnote[data-law="${k}"]`);
+    if(n){ n.remove(); b.classList.remove('on'); return; }
+    const D=window.ARBOK_LAWS[k]; if(!D) return;
+    n=document.createElement('div'); n.className='note ab-lawnote'; n.dataset.law=k;
+    n.innerHTML=`<b>${D.t}</b>${D.h}`; host.appendChild(n); b.classList.add('on');
+  });
+
+  /* ---------- 子导航 · 进度 · 跳转 ---------- */
+  const docTop=el=>el.getBoundingClientRect().top+window.scrollY;
+  const sub=document.getElementById('subnav'), chips=[];
+ document.querySelectorAll('.sheet [data-short]').forEach(el=>{
+    const a=document.createElement('a'); a.href='#'+el.id; a.className='chip';a.textContent=el.dataset.short;
+    sub.appendChild(a); chips.push([a,el]);
+  });
+  function jump(el,smooth){
+    window.scrollTo({top:docTop(el)-nav.offsetHeight-14,behavior:smooth?'smooth':'auto'});
+    history.replaceState(null,'','#'+el.id);
+    el.classList.remove('ab-flash'); void el.offsetWidth; el.classList.add('ab-flash');
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!el) return;
+    e.preventDefault(); jump(el,true);
+  });
+  const totop=document.getElementById('totop'), ribbon=document.getElementById('read-ribbon'), sheet=document.querySelector('.sheet');
+  let lastAct=null, tk=false;
+  function spy(){
+    tk=false;
+    const lim=window.scrollY+nav.offsetHeight+60; let act=null;
+    for(const [a,el] of chips) if(docTop(el)<=lim) act=a;
+    if(act!==lastAct){ chips.forEach(([a])=>a.classList.toggle('active',a===act)); if(act) sub.scrollTo({left:act.offsetLeft-sub.clientWidth/2+act.offsetWidth/2,behavior:'smooth'}); lastAct=act; }
+    totop.classList.toggle('show',window.scrollY>600);
+    const s=docTop(sheet)-nav.offsetHeight, end=Math.max(s+1,docTop(sheet)+sheet.offsetHeight-window.innerHeight);
+    ribbon.style.width=Math.min(100,Math.max(0,(window.scrollY-s)/(end-s)*100)).toFixed(1)+'%';
+  }
+  window.addEventListener('scroll',()=>{ if(!tk){ tk=true; requestAnimationFrame(spy); } },{passive:true});
+  totop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  const hs=decodeURIComponent(location.hash.slice(1)), hel=hs&&document.getElementById(hs);
+  if(hel) requestAnimationFrame(()=>jump(hel,false));
+  spy();
+})();
+</script>
+
+<!-- ================= 序 · 王族 · 交互 ================= -->
+<script>
+(function(){
+  const rp=document.querySelector('.rp'); if(!rp) return;
+  const root=document.documentElement, motion=root.classList.contains('motion');
+  const nav=document.querySelector('.topnav');
+  const EASE='cubic-bezier(.3,.7,.2,1)';
+
+  /* 进入视口后执行一次；扉页关着时不算 */
+  function onSeen(el,fn,margin){
+    if(!motion||!('IntersectionObserver' in window)){ fn(); return; }
+    let done=false;
+    const io=new IntersectionObserver(es=>{
+      if(done||root.classList.contains('splashing')) return;
+      if(es.some(x=>x.isIntersecting)){ done=true; io.disconnect(); fn(); }
+    },{rootMargin:margin||'0px 0px -15% 0px'});
+    io.observe(el);
+    document.addEventListener('arbok:open',()=>{ if(!done){ io.disconnect(); io.observe(el); } });
+  }
+
+  /* ---------- 一、王族折叠框编号 ---------- */
+  const folds=[...rp.querySelectorAll(':scope > details.fold')];
+  ['rp-ysveraun','rp-marriage','rp-ysmeira','rp-vhorsk','rp-morvane','rp-khaen']
+    .forEach((id,i)=>{ if(folds[i]&&!folds[i].id) folds[i].id=id; });
+
+  /* ---------- 二、折叠框展开 / 收起动画 ---------- */
+  function seep(body){
+    [...body.children].forEach((c,i)=>c.style.setProperty('--i',i));
+    body.classList.remove('seep'); void body.offsetWidth; body.classList.add('seep');
+    clearTimeout(body._st); body._st=setTimeout(()=>body.classList.remove('seep'),1800);
+  }
+  function setOpen(d,open){
+    const body=d.querySelector('.fold-body');
+    if(d._anim){ d._anim.cancel(); d._anim=null; d.classList.remove('closing'); if(body) body.style.overflow=''; }
+    if(open===d.open) return;
+    if(!body||!motion||!body.animate){ d.open=open; return; }
+    body.style.overflow='hidden';
+    let a;
+    if(open){
+      d.open=true;
+      const cs=getComputedStyle(body), h=body.offsetHeight;
+      a=body.animate([
+        {height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0},
+        {height:h+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,opacity:1}
+      ],{duration:420,easing:EASE});
+      seep(body);
+    }else{
+      const cs=getComputedStyle(body), h=body.offsetHeight;
+      d.classList.add('closing');
+      a=body.animate([
+        {height:h+'px',paddingTop:cs.paddingTop,paddingBottom:cs.paddingBottom,opacity:1},
+        {height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0}
+      ],{duration:300,easing:EASE,fill:'forwards'});
+    }
+    d._anim=a;
+    a.onfinish=()=>{
+      if(d._anim!==a) return;
+      if(!open){ d.open=false; a.cancel(); }
+      d.classList.remove('closing'); body.style.overflow=''; d._anim=null;
+    };
+  }
+document.querySelectorAll('.sheet details.fold, .sk details.sk-fold').forEach(d=>{
+    const s=d.querySelector('summary'); if(!s) return;
+    s.addEventListener('click',e=>{
+      e.preventDefault();
+      setOpen(d,d.classList.contains('closing')?true:!d.open);
+    });
+  });
+
+  /* ---------- 三、谱系图 ---------- */
+  const N={
+    frod:{x:405,y:40,g:0,n:'Fróðvald',s:'先王',c:'#3b332d',f:0,d:'卒于 7010',t:'守成之君，一生最怕燥火失控的王。没有立 Ysveraun 为储，而是和龙庭一起选了胞弟之子 Óleif，又把长女 Ysmeira 许配给他。'},
+    bro:{x:630,y:40,g:0,n:'先王胞弟',s:'旁支',c:'#b5aa94',faint:1,d:'',t:'储君 Óleif 之父。'},
+    orl:{x:50,y:160,g:1,n:'Orlaith',s:'金龙 · Aurveth',c:'#a8915f',f:1,d:'约 6610 — 7055',t:'继配。6823 年立契，7012 年被弃，四十三年后神核枯竭而死。没有子嗣。'},
+    hjo:{x:185,y:160,g:1,n:'Hjördís',s:'霜龙 · Drakmor',c:'#8e9196',f:1,d:'约 6560 — 6874',t:'原配。6762 年立契，6823 年被弃，五十一年后神核枯竭而死。生 Vhorsk 与 Morvane。'},
+    ysv:{x:330,y:160,g:1,n:'Ysveraun',s:'黑龙 · 先代大统领',c:'#3b332d',f:0,d:'约 6530 — 7532 · 为 Khaën 所弑',t:'数代以来武力最强的古龙，燥火也是历代最烈。7010 年弑储篡位。一生立过三份伴侣契，撕毁了其中两份。'},
+    ysm:{x:480,y:160,g:1,n:'Ysmeira',s:'黑龙 · 先代王后',c:'#3b332d',f:2,d:'约 6510 — 7528 · 自刎',t:'Ysveraun 的长姐，原与储君 Óleif 订有婚约。7013 年被强娶立后，是 Khaën 的生母。'},
+    ole:{x:630,y:160,g:1,n:'Óleif',s:'Valdris 旁支 · 储君',c:'#5a504a',f:0,d:'约 6490 — 7010 · 被虐杀',t:'先王胞弟之子，性情沉稳，被立为储君。7010 年婚礼前夕被 Ysveraun 虐杀。'},
+    vho:{x:190,y:290,g:2,n:'Vhorsk',s:'黑龙 · 半血',c:'#3b332d',f:3,d:'6768 — 7531 · 自毁神核',t:'长子。以正统继承人自居，要的是父亲的承认。'},
+    mor:{x:320,y:290,g:2,n:'Morvane',s:'霜龙 · 半血',c:'#8e9196',f:4,d:'6780 — 7530 · 死于长兄之手',t:'次子。守着母亲看她神核枯竭五十余年，要的是父亲的死。'},
+    kha:{x:405,y:290,g:2,n:'Khaën',s:'黑龙 · 纯血',c:'#7a3b2c',f:5,live:1,d:'7039 — · 在世',t:'幼子。父母是同父同母的亲姐弟，Valdris 血统几乎没有杂质。7532 年弑父继位。'}
+  };
+  const INFO=Object.assign({},N,{
+    oath:{n:'言灵之誓',s:'Ysmeira → Ysveraun',f:2,d:'7528 冬 · 破誓',t:'「绝不先你一步离去。」说的是寿命，和婚嫁无关。她为此熬了五百余年；7528 年冬自刎，违誓的反噬由她承受，余波顺着神核落向 Ysveraun，四年间蚀空了他的本源。'}
+  });
+  /* k：line 血缘 / sib 手足 / pact 伴侣契 / cut 已撕毁 / troth 婚约 / oath 誓约
+     r：和这条线相关的人，聚焦时一起亮起 */
+  const E=[
+    {k:'line',d:'M405 48V88M330 88H480M330 88V151M480 88V151',r:'frod ysv ysm',dl:.3},
+    {k:'sib',d:'M416 40H622',r:'frod bro',dl:.3},
+    {k:'line',d:'M630 46V151',r:'bro ole',dl:.3},
+    {k:'pact cut',d:'M50 151C50 100 318 100 323 154',r:'orl ysv',dl:1,lb:[185,101,'6823 — 7012'],x:[185,113]},
+    {k:'pact cut',d:'M194 160H321',r:'hjo ysv vho mor',dl:.9,lb:[226,151,'6762 — 6823'],x:[302,160]},
+    {k:'line',d:'M257 160V228M190 228H320M190 228V281M320 228V281',r:'hjo ysv vho mor',dl:1.3},
+    {k:'pact',d:'M339 160H471',r:'ysv ysm kha',dl:1,lb:[405,151,'7013 — 7528']},
+    {k:'oath',id:'oath',d:'M337 153C362 108 448 108 473 153',r:'ysv ysm oath',dl:1.4,lb:[405,111,'言灵之誓']},
+    {k:'line',d:'M405 160V281',r:'ysv ysm kha',dl:1.5},
+    {k:'troth cut',d:'M489 160H621',r:'ysm ole',dl:1,lb:[555,151,'婚约 · 7010'],x:[555,160]}
+  ];
+  const isDraw=k=>/^(line|pact)/.test(k);
+  let g='';
+  E.forEach(e=>{
+    const dr=isDraw(e.k), ad=(e.dl+.7).toFixed(2), idA=e.id?` data-id="${e.id}"`:'';
+    g+=`<path class="e ${e.k}${dr?' draw':''}" data-r="${e.r}" d="${e.d}"${dr?' pathLength="1"':''} style="--dl:${e.dl}s"/>`;
+    if(e.id) g+=`<path class="hit-e" data-id="${e.id}" d="${e.d}"/>`;
+    if(e.lb) g+=`<text class="ea" data-r="${e.r}"${idA} x="${e.lb[0]}" y="${e.lb[1]}" style="--dl:${ad}s">${e.lb[2]}</text>`;
+    if(e.x) g+=`<text class="ea cx" data-r="${e.r}" x="${e.x[0]}" y="${e.x[1]}" style="--dl:${ad}s">✕</text>`;
+  });
+  const GD=[0,.5,1.7];
+  Object.keys(N).forEach(id=>{
+    const p=N[id], up=p.g===0;
+    g+=`<g class="nd${p.faint?' faint':''}" data-id="${id}" transform="translate(${p.x} ${p.y})" style="--dl:${GD[p.g]}s" tabindex="0" role="button" aria-label="${p.n} · ${p.s}">`
+      +`<circle class="hit" r="24"/>${p.live?'<circle class="pulse" r="8"/>':''}`
+      +`<circle class="dot" r="${p.faint?5:8}" fill="${p.c}"/>`
+      +`<text class="nm" y="${up?-15:24}">${p.n}</text><text class="sb" y="${up?-28:37}">${p.s}</text></g>`;
+  });
+
+  const wrap=document.createElement('div'); wrap.className='rp-tree';
+  wrap.innerHTML=`<div class="rp-tree-scroll"><svg viewBox="0 0 700 340" role="group" aria-label="Valdris 先代一脉谱系">${g}</svg></div><div class="rp-tree-tip">← 左右滑动 →</div><div class="rp-card" aria-live="polite"></div>`;
+  const lead=rp.querySelector('.rp-lead');
+  (lead||rp.firstElementChild).after(wrap);
+  const svg=wrap.querySelector('svg'), cardEl=wrap.querySelector('.rp-card');
+
+  let sel=null;
+  function focus(id){
+    svg.classList.toggle('focus',!!id);
+    const rel=new Set(id?[id]:[]);
+    svg.querySelectorAll('.e,.ea').forEach(el=>{
+      const rs=(el.dataset.r||'').split(' '), on=!!id&&rs.includes(id);
+      el.classList.toggle('hl',on); if(on) rs.forEach(x=>rel.add(x));
+    });
+    svg.querySelectorAll('.nd').forEach(n=>{
+      n.classList.toggle('hl',rel.has(n.dataset.id));
+      n.classList.toggle('on',n.dataset.id===sel);
+    });
+  }
+  function card(id){
+    const p=id&&INFO[id];
+    if(!p){ cardEl.innerHTML='<p class="rp-card-hint">点选人物或誓约线，查看其契约与血脉</p>'; return; }
+    cardEl.innerHTML=`<div class="rp-card-in"><div class="rp-card-hd"><b>${p.n}</b><span>${p.s}</span></div>`
+      +`${p.d?`<div class="rp-card-d">${p.d}</div>`:''}<p>${p.t}</p>`
+      +`${p.f!=null&&folds[p.f]?`<button type="button" class="rp-card-go" data-f="${p.f}">读全文 ↓</button>`:''}</div>`;
+  }
+  function select(id){ sel=(id&&id!==sel)?id:null; focus(sel); card(sel); }
+  card(null);
+
+  svg.addEventListener('click',e=>{ const t=e.target.closest('[data-id]'); select(t?t.dataset.id:null); });
+  svg.addEventListener('keydown',e=>{
+    const t=e.target.closest('.nd'); if(!t) return;
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); select(t.dataset.id); }
+  });
+  svg.addEventListener('pointerover',e=>{
+    if(e.pointerType!=='mouse') return;
+    const t=e.target.closest('[data-id]'); focus(t?t.dataset.id:sel);
+  });
+  svg.addEventListener('pointerleave',()=>focus(sel));
+
+  cardEl.addEventListener('click',e=>{
+    const b=e.target.closest('.rp-card-go'); if(!b) return;
+    const d=folds[+b.dataset.f]; if(!d) return;
+    setOpen(d,true);
+    const y=d.getBoundingClientRect().top+window.scrollY-(nav?nav.offsetHeight:0)-14;
+    window.scrollTo({top:y,behavior:motion?'smooth':'auto'});
+    d.classList.remove('ab-flash'); void d.offsetWidth; d.classList.add('ab-flash');
+  });
+
+  onSeen(wrap,()=>{ wrap.classList.add('in'); setTimeout(()=>wrap.classList.add('ready'),motion?3300:0); },'0px 0px -20% 0px');
+
+  /* ---------- 四、血统浓度条 ---------- */
+  const tbl=rp.querySelector('.table-wrap table');
+  const BL=[{v:.5,o:'#c3c6ca'},{v:.5,o:'#c3c6ca'},{v:1}];
+  if(tbl){
+    const bars=[];
+    tbl.querySelectorAll('tbody tr').forEach((tr,i)=>{
+      const td=tr.cells[2], b=BL[i]; if(!td||!b) return;
+      const s=document.createElement('span'); s.className='rp-blood';
+      s.style.setProperty('--v',b.v); s.style.setProperty('--d',(i*.3)+'s');
+      if(b.o) s.style.setProperty('--o',b.o);
+      s.title='Valdris 血统 '+Math.round(b.v*100)+'%';
+      s.innerHTML='<i></i>'; td.appendChild(s); bars.push(s);
+    });
+    onSeen(tbl,()=>bars.forEach(s=>s.classList.add('in')));
+  }
+})();
+</script>
+
+<!-- ================= 二 · 剑世 · 交互 ================= -->
+<script>
+(function(){
+  const sk=document.getElementById('skalmold'); if(!sk) return;
+  sk.classList.add('sk-js');               // 脚本跑起来才启用入场隐藏，坏了也不会白屏
+  const root=document.documentElement, motion=root.classList.contains('motion');
+  const nav=document.querySelector('.topnav');
+    const items=[...sk.querySelectorAll('.sk-sec, .sk-last, .vs')];
+
+  if(!motion||!('IntersectionObserver' in window)){
+    items.forEach(el=>el.classList.add('in'));
+  }else{
+    const io=new IntersectionObserver(es=>{
+      if(root.classList.contains('splashing')) return;
+      es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+    },{rootMargin:'0px 0px -12% 0px'});
+    const watch=()=>items.forEach(el=>{ if(!el.classList.contains('in')) io.observe(el); });
+    watch();
+    document.addEventListener('arbok:open',()=>{ io.disconnect(); watch(); });
+  }
+
+  /* 概览跳转，避开顶栏 */
+  sk.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#sk-"]'); if(!a) return;
+    const t=document.querySelector(a.getAttribute('href'));
+    const sec=t&&t.closest('.sk-sec'); if(sec) sec.classList.add('in');
+  });
+})();
+</script>
+
+<!-- ================= 二 · 剑世 · 题引 ================= -->
+<script>
+(function(){
+  const fig=document.getElementById('sk-volu'); if(!fig) return;
+
+  /* 每个长行分前后两个半行。词写成「原词|释义」，释义里用 · 分出补充说明，_ 代表空格
+     * 开头：头韵词，首字母会烧红（sk 开头的烧两个字母）
+     + 开头：只在续读后才出现的标点
+     za / zb：对应的中文；za 里的 + 后面是续读后才补上的部分
+     cut：在这一行截断，后半行要续读才出现；o：整行在续读后的出现顺序 */
+  const V=[
+    {a:'*Bræðr|兄弟（复数） munu|将要 *berjask|相互厮打', b:'ok|并且 at|成为 *bǫnum|凶手·bani_的复数 verðask,|彼此变成', za:'兄弟相争，', zb:'互为杀手；'},
+    {a:'munu|将要 *systrungar|表亲·姐妹所生之子', b:'*sifjum|亲缘·血亲之谊 spilla;|败坏', za:'亲族之间', zb:'伦常败坏；'},
+    {a:'*hart|严酷 er|是 í|在 *heimi,|世间', b:'*hórdómr|淫乱 mikill,|甚多', za:'世道艰难，', zb:'淫乱横行；'},
+    {a:'*skeggǫld,|斧之世·skeggja_斧_+_ǫld_时代 *skálmǫld|剑之世·skálm_短剑_+_ǫld_时代·剑世之名由此而来 +,', b:'*skildir|盾牌 ro|是·即_eru klofnir,|被劈裂', za:'斧之世，剑之世+，', zb:'盾牌劈裂；', cut:1},
+    {a:'*vindǫld,|风之世 *vargǫld,|狼之世', b:'áðr|在……之前 *verǫld|世界 steypisk;|倾覆崩塌', za:'风之世，狼之世，', zb:'直至世界倾覆；', o:1},
+    {a:'mun|将 *engi|无一 maðr|人', b:'*ǫðrum|他人·元音与元音互押 þyrma.|饶恕', za:'再无一人', zb:'肯饶过旁人。', o:2}
+  ];
+  const AG=[['Skeggǫld','斧世'],['Skálmǫld','剑世',1],['Vindǫld','风世'],['Vargǫld','狼世']];
+  const HINT='轻点词语看释义；点「……」读完这一节';
+
+  const tok=s=>s.split(' ').map(t=>{
+    if(t[0]==='+') return `<span class="vs-more" style="--d:0s">${t.slice(1)}</span>`;
+    const st=t[0]==='*'; if(st) t=t.slice(1);
+    const [w,g]=t.split('|'), n=st?(/^sk/i.test(w)?2:1):0;
+    const face=n?`<b class="vs-st">${w.slice(0,n)}</b>${w.slice(n)}`:w;
+    return ` <span class="vs-w${/^skálm/.test(w)?' vs-name':''}" tabindex="0" data-g="${(g||'').replace(/_/g,' ')}">${face}</span>`;
+  }).join('').trim();
+
+  const poem=V.map((l,i)=>{
+    const ell=l.cut?'<button type="button" class="vs-ell" aria-expanded="false" aria-label="续读后文">……</button>':'';
+    const tail=l.cut?' vs-more':'';
+    return `<p class="vs-l${l.o?' vs-more':''}" style="--d:${l.o?l.o*.5:i*.35}s">`
+      +`<span class="vs-h" data-c="${i}a">${tok(l.a)}${ell}</span>`
+      +`<span class="vs-cz${tail}" aria-hidden="true"></span>`
+      +`<span class="vs-h${tail}" data-c="${i}b"${l.cut?' style="--d:0s"':''}>${tok(l.b)}</span></p>`;
+  }).join('');
+
+  const seg=(t,c,more,d)=>`<span class="vs-z${more?' vs-more':''}" data-c="${c}"${more?` style="--d:${d}s"`:''}>${t}</span>`;
+  const zh=V.map((l,i)=>{
+    const [x,y]=l.za.split('+'), hid=!!l.o, d=(l.o||0)*.5;
+    return seg(x,i+'a',hid,d)+(y?seg(y,i+'b',1,0):'')+(l.cut?'<span class="vs-less">……</span>':'')
+      +seg(l.zb,i+'b',hid||l.cut,d)+(i%2?'<br>':'');
+  }).join('');
+
+  const ages=`<div class="vs-ages vs-more" style="--d:1.6s">`
+    +AG.map(([o,z,c])=>`<span class="vs-age${c?' cur':''}"><i lang="non">${o}</i><b>${z}</b></span>`).join('')
+    +`<p class="vs-ages-c">四世之后，才是诸神黄昏。</p></div>`;
+
+  fig.insertAdjacentHTML('afterbegin',
+    `<blockquote class="vs-poem" lang="non">${poem}</blockquote>`
+    +`<p class="vs-zh" style="--d:1.6s">${zh}</p>${ages}<p class="vs-gl" aria-live="polite">${HINT}</p>`);
+
+  /* 对读 */
+  const gl=fig.querySelector('.vs-gl');
+  let pin=null;
+  function show(w){
+    fig.querySelectorAll('.vs-w.on,.vs-h.on,.vs-z.on').forEach(x=>x.classList.remove('on'));
+    fig.classList.toggle('hl',!!w);
+    if(!w){ gl.innerHTML=HINT; return; }
+    const c=w.closest('.vs-h').dataset.c;
+    fig.querySelectorAll(`[data-c="${c}"]`).forEach(x=>x.classList.add('on'));
+    w.classList.add('on');
+    const [m,...r]=w.dataset.g.split('·');
+    gl.innerHTML=`<b lang="non">${w.textContent.replace(/[,;.]/g,'')}</b>${m}${r.length?`<small>${r.join(' · ')}</small>`:''}`;
+  }
+  fig.addEventListener('pointerover',e=>{ if(e.pointerType!=='mouse') return; const w=e.target.closest('.vs-w'); if(w) show(w); });
+  fig.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') show(pin); });
+  fig.addEventListener('focusin',e=>{ const w=e.target.closest('.vs-w'); if(w) show(w); });
+  fig.addEventListener('keydown',e=>{
+    const w=e.target.closest('.vs-w');
+    if(w&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); w.click(); }
+  });
+  fig.addEventListener('click',e=>{
+    const b=e.target.closest('.vs-ell');
+    if(b){ fig.classList.add('open'); b.setAttribute('aria-expanded','true'); return; }
+    const w=e.target.closest('.vs-w');
+    pin=(w&&w!==pin)?w:null; show(pin);
+  });
+})();
+</script>
+
+
+
+
+<!-- ================= 扉页 ================= -->
+<script>
+(function(){
+  const root=document.documentElement, sp=document.getElementById('splash');
+  if(!sp) return;
+  if(!root.classList.contains('splashing')){ sp.remove(); return; }
+  const $=id=>document.getElementById(id);
+  const bar=$('sp-bar'), btn=$('sp-enter'), hint=$('sp-hint'), row=$('sp-runes'), tip=$('sp-rune-tip'), ringG=$('sp-ring-runes');
+  const motion=root.classList.contains('motion'), HOLD=900, ring=[];
+  [...'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ'].forEach((c,i)=>{
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('x','200'); t.setAttribute('y','32'); t.setAttribute('transform','rotate('+(i*15)+' 200 200)');
+    t.textContent=c; if('ᚨᚱᛒᛟᚲ'.includes(c)) t.classList.add('key');
+    ringG.appendChild(t); ring.push(t);
+  });
+  const light=n=>ring.forEach((t,i)=>t.classList.toggle('lit',i<n));
+  const spans=[...row.querySelectorAll('span[data-n]')];
+  spans.forEach((s,i)=>{ s.style.setProperty('--i',i); s.addEventListener('animationend',()=>s.classList.add('carved'),{once:true}); });
+  const showTip=s=>{ spans.forEach(x=>x.classList.toggle('on',x===s));
+    if(s){ tip.innerHTML='<b>'+s.textContent+' '+s.dataset.n+'</b>'+s.dataset.m; tip.classList.add('show'); } else tip.classList.remove('show'); };
+  row.addEventListener('pointerover',e=>{ if(e.pointerType!=='mouse') return; const s=e.target.closest('span[data-n]'); if(s) showTip(s); });
+  row.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') showTip(null); });
+  row.addEventListener('click',e=>{ e.stopPropagation(); const s=e.target.closest('span[data-n]'); showTip(s&&!s.classList.contains('on')?s:null); });
+  sp.addEventListener('click',()=>showTip(null));
+
+  let lp=0, ready=false;
+  const tick=setInterval(()=>{ if(!ready){ lp=Math.min(lp+4+Math.random()*10,88); bar.style.width=lp+'%'; } },180);
+  const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
+  const fonts=document.fonts?document.fonts.ready:Promise.resolve();
+  Promise.all([Promise.race([Promise.all([loaded,fonts]),new Promise(r=>setTimeout(r,4500))]),new Promise(r=>setTimeout(r,motion?2100:300))]).then(()=>{
+    ready=true; clearInterval(tick); bar.style.width='100%';
+    btn.disabled=false; btn.textContent='按住启卷'; btn.classList.add('ready'); hint.textContent='按住刻满符文 · 或向上轻扫';
+  });
+
+  let p=0, holding=false, raf=0, t0=0, downAt=0, done=false;
+  const setP=v=>{ p=v; btn.style.setProperty('--hold',p.toFixed(3)); light(Math.floor(p*ring.length+1e-4)); };
+  function loop(t){ if(done) return; const dt=t0?t-t0:16; t0=t;
+    if(holding){ setP(Math.min(1,p+dt/HOLD)); if(p>=1){ enter(); return; } }
+    else{ setP(Math.max(0,p-dt/(HOLD*.5))); if(p<=0){ raf=0; t0=0; return; } }
+    raf=requestAnimationFrame(loop); }
+  const kick=()=>{ if(!raf){ t0=0; raf=requestAnimationFrame(loop); } };
+  btn.addEventListener('pointerdown',e=>{ if(!ready||done) return; e.preventDefault(); try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+    holding=true; downAt=performance.now(); btn.classList.add('holding'); kick(); });
+  const release=()=>{ if(!holding) return; holding=false; btn.classList.remove('holding');
+    if(!done&&performance.now()-downAt<220){ hint.textContent='请按住，待符文刻满'; hint.classList.remove('nudge'); void hint.offsetWidth; hint.classList.add('nudge'); }
+    kick(); };
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,release));
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+
+  function enter(){
+    if(done||!ready) return; done=true; cancelAnimationFrame(raf); setP(1);
+    sp.classList.add('burst');
+    try{ sessionStorage.setItem('arbokSplashSeen','1'); }catch(e){}
+    setTimeout(()=>{
+      scrollTo(0,0); sp.classList.add('out'); root.classList.remove('splashing');
+      document.dispatchEvent(new Event('arbok:open'));
+      setTimeout(()=>sp.remove(),900);
+    },motion?520:0);
+  }
+  document.addEventListener('keydown',e=>{ if(!document.getElementById('splash')) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); enter(); } });
+  let y0=null;
+  sp.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true});
+  sp.addEventListener('touchend',e=>{ if(y0!==null&&y0-e.changedTouches[0].clientY>60) enter(); y0=null; });
+  if(motion&&matchMedia('(hover: hover)').matches) sp.addEventListener('pointermove',e=>{
+    sp.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3)); sp.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(3)); });
+})();
+</script>
+
+<!-- ================= 灰雪 ================= -->
+<script>
+(function(){
+  const cv=document.getElementById('ab-ash'); if(!cv) return;
+  if(!document.documentElement.classList.contains('motion')){ cv.remove(); return; }
+  const ctx=cv.getContext('2d');
+  const SNOW=(getComputedStyle(document.body).getPropertyValue('--snow')||'').trim()||'92,80,70';
+  const EMBER='176,96,62';
+
+  /* 参数：想更明显就调大 ALPHA，想更多就调小 DENSITY */
+  const DENSITY_PC=8000, DENSITY_MB=5200, ALPHA=1, MAX=220;
+
+  const sprite=rgb=>{ const S=48,c=document.createElement('canvas'); c.width=c.height=S;
+    const x=c.getContext('2d'), g=x.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+    g.addColorStop(0,`rgba(${rgb},1)`); g.addColorStop(.4,`rgba(${rgb},.7)`); g.addColorStop(1,`rgba(${rgb},0)`);
+    x.fillStyle=g; x.fillRect(0,0,S,S); return c; };
+  const SP=sprite(SNOW), EM=sprite(EMBER);
+
+  let W=0,H=0,ps=[],raf=0,last=0,t=0;
+  const mk=init=>{ const z=Math.pow(Math.random(),1.6);      /* 远处的多、近处的少 */
+    return{ x:Math.random()*W, y:init?Math.random()*H:-10, z,
+      r:.7+z*2.3, vy:.1+z*.34, sw:.08+z*.22, ph:Math.random()*6.28,
+      a:(.12+z*.32)*ALPHA, em:Math.random()<.05 }; };
+  function size(force){
+    const nw=innerWidth, nh=innerHeight;
+    if(!force&&nw===W&&Math.abs(nh-H)<120) return;            /* 手机地址栏伸缩时不重建 */
+    const d=Math.min(devicePixelRatio||1,2); W=nw; H=nh;
+    cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    const n=Math.min(MAX,Math.round(W*H/(W<640?DENSITY_MB:DENSITY_PC)));
+    ps=[]; while(ps.length<n) ps.push(mk(true));
+  }
+  function frame(now){
+    const dt=last?Math.min((now-last)/16.7,3):1; last=now; t+=dt;
+    ctx.clearRect(0,0,W,H);
+    for(const p of ps){
+      p.y+=p.vy*dt; p.x+=Math.sin(t*.006+p.ph)*p.sw*dt;
+      if(p.y>H+10) Object.assign(p,mk(false));
+      ctx.globalAlpha=p.a*(.75+.25*Math.sin(t*.012+p.ph))*(p.em?1.4:1);
+      const s=p.r*3.2; ctx.drawImage(p.em?EM:SP,p.x-s/2,p.y-s/2,s,s);
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  size(true);
+  let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>size(false),150); });
+  document.addEventListener('visibilitychange',()=>{ cancelAnimationFrame(raf); raf=0;
+    if(!document.hidden){ last=0; raf=requestAnimationFrame(frame); } });
+  raf=requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
